@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Stealth" format=3 uid="uid://b1ddtnkv7bs3m"]
+
+[ext_resource type="Script" uid="uid://bfpcgmmhh5xcr" path="res://enemies(7-11)/Abyssal-Moray/moves/stealth.gd" id="1_3nrb5"]
+
+[resource]
+script = ExtResource("1_3nrb5")
+metadata/_custom_type_script = "uid://bfpcgmmhh5xcr"

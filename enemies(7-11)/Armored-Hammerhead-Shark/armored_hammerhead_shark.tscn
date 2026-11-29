@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bs7rl0atmptxf"]
+
+[ext_resource type="Script" uid="uid://cifnkhg0lgmc5" path="res://enemies(7-11)/Armored-Hammerhead-Shark/armored_hammerhead_shark.gd" id="1_dr1a2"]
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="2_0svke"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_esh21"]
+[ext_resource type="Resource" uid="uid://b1e10yvhu85l8" path="res://enemies(7-11)/Armored-Hammerhead-Shark/moves/SeismicHeadbutt.tres" id="3_u7li7"]
+[ext_resource type="Resource" uid="uid://b6kgm100v08nl" path="res://enemies(7-11)/Armored-Hammerhead-Shark/moves/FlowTurbine.tres" id="4_yxci3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
+size = Vector2(122, 122)
+
+[node name="armored_hammerhead_shark" type="CharacterBody2D" unique_id=1280087670]
+collision_layer = 2
+script = ExtResource("1_dr1a2")
+_max_life = 55.0
+_moves = Array[ExtResource("2_esh21")]([ExtResource("3_u7li7"), ExtResource("4_yxci3")])
+_ground_speed = 100.0
+_ground_jump_force = -20.0
+_ground_acceleration = 0.0
+_ground_push_force = 0.0
+_ground_hop_force = 0.0
+_ground_knockback_duration = 0.02
+_ground_knockback_friction = 50.0
+_water_speed = 500.0
+_swiming_impulse = -1000.0
+_water_jump_force = -1000.0
+_water_aquatic_acceleration = 0.01
+_water_push_force = 50.0
+_water_hop_force = -5.0
+_water_knockback_duration = 0.15
+_water_gravity = 5.0
+_max_water_fall_speed = 330.0
+_water_drag = 3.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=579367047]
+modulate = Color(0, 0.07058824, 1, 1)
+texture = ExtResource("2_0svke")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1460815090]
+shape = SubResource("RectangleShape2D_57suy")

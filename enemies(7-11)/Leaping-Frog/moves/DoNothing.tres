@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DoNothing" format=3 uid="uid://bdiunkom1cmwg"]
+
+[ext_resource type="Script" uid="uid://bm882h4fffh8a" path="res://enemies(7-11)/Leaping-Frog/moves/do_nothing.gd" id="1_mkoxu"]
+
+[resource]
+script = ExtResource("1_mkoxu")
+_cooldown = 0.0
+metadata/_custom_type_script = "uid://bm882h4fffh8a"
