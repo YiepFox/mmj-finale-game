@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var _is_a_fish: bool = false
+
 @export_category("Settings")
 @export var _max_life: float = 5.0
 
@@ -73,7 +75,10 @@ func _physics_process(delta: float) -> void:
 	if _is_in_ground:
 		_terrestrial_movement(delta)
 	else:
-		_aquatic_movement(delta)
+		if _is_a_fish:
+			_aquatic_fish_movement(delta)
+		else:
+			_aquatic_movement(delta)
 
 	if Input.is_action_just_pressed("move_1"):
 		_try_use_move(0)
@@ -116,10 +121,22 @@ func _aquatic_movement(_delta: float) -> void:
 	velocity.x = lerp(velocity.x, direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
 	_update_attack_area_facing(direction)
 
+
+func _aquatic_fish_movement(_delta: float) -> void:
+	velocity.y += _water_gravity * _delta
+	velocity.y = min(velocity.y, _max_water_fall_speed)
+
+	if Input.is_action_pressed("jump"):
+		velocity.y = lerp(velocity.y, -_water_speed, _aquatic_acceleration * _delta * 60.0)
+
+	var direction := Input.get_axis("move_left", "move_right")
+	velocity.x = lerp(velocity.x, direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
+	_update_attack_area_facing(direction)
+
+
 func _infect_enemy(enemy: Enemy) -> void:
-	if enemy == null or not enemy.has_method("get_infection_data"):
+	if enemy == null or not enemy.has_method("get_infection_data") or not enemy._is_infectable:
 		return
-	
 	_apply_stats_from_dictionary(enemy.get_infection_data())
 	_infect_animation(_current_enemy.global_position, _current_enemy)
 	_is_infected = true
@@ -137,6 +154,7 @@ func _eject_host() -> void:
 	
 func _save_base_stats() -> void:
 	_base_stats = {
+		"is_a_fish": _is_a_fish,
 		"max_life": _max_life,
 		"ground_speed": _ground_speed,
 		"ground_jump_force": _ground_jump_force,
@@ -158,9 +176,13 @@ func _save_base_stats() -> void:
 	}
 
 func _apply_stats_from_dictionary(data: Dictionary) -> void:
+	
+	
 	var new_max_life: float = data.get("max_life", _max_life)
 	_calculates_infected_current_life(new_max_life)
 	_max_life = new_max_life
+	
+	_is_a_fish = data.get("is_a_fish", _is_a_fish)
 
 	_ground_speed = data.get("ground_speed", _ground_speed)
 	_ground_jump_force = data.get("ground_jump_force", _ground_jump_force)

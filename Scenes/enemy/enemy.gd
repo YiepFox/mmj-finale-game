@@ -1,6 +1,11 @@
 extends CharacterBody2D
 class_name Enemy
 
+@warning_ignore("unused_private_class_variable")
+@export var _is_infectable:bool = true
+
+@export var _is_a_fish: bool = false
+
 @export_group("Life")
 @export var _max_life: float = 5.0
 
@@ -101,6 +106,8 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 
 func get_infection_data() -> Dictionary:
 	var data = {
+		"is_a_fish": _is_a_fish,
+		
 		"max_life": _max_life,
 		"is_in_water": _is_in_water,
 		
