@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dlmwtnwot58kt"]
+
+[ext_resource type="Script" uid="uid://5m4ha0saic1k" path="res://Scenes/enemy/pulshing jellyfish/pulsing_jellyfish.gd" id="1_cup06"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_bcvt7"]
+[ext_resource type="Resource" uid="uid://dr0wmnhdskqav" path="res://resources/moves/jet.tres" id="3_avf7i"]
+[ext_resource type="Resource" uid="uid://gp103puuaw01" path="res://resources/moves/none.tres" id="3_bcvt7"]
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="4_1axa7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
+size = Vector2(120, 121.5)
+
+[node name="Pulsing Jellyfish" type="CharacterBody2D" unique_id=1228520433]
+collision_layer = 2
+script = ExtResource("1_cup06")
+_moves = Array[ExtResource("2_bcvt7")]([ExtResource("3_bcvt7"), ExtResource("3_avf7i")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
+modulate = Color(0.7483584, 0.6093894, 0, 1)
+texture = ExtResource("4_1axa7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1572308117]
+shape = SubResource("RectangleShape2D_57suy")

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CreatureMove" format=3 uid="uid://gp103puuaw01"]
+
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="1_74n3t"]
+
+[resource]
+script = ExtResource("1_74n3t")
+metadata/_custom_type_script = "uid://cuv0h5ocrdu1n"
