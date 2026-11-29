@@ -1,9 +1,11 @@
 extends CharacterBody2D
 
-var _is_a_fish: bool = false
-
 @export_category("Settings")
 @export var _max_life: float = 5.0
+
+@export_group("fish")
+var _is_a_fish: bool = false
+var _swimming_speed: float = 300.0
 
 @export_group("Moves")
 ## The moves that the parasite can get trought infection
@@ -127,7 +129,7 @@ func _aquatic_fish_movement(_delta: float) -> void:
 	velocity.y = min(velocity.y, _max_water_fall_speed)
 
 	if Input.is_action_pressed("jump"):
-		velocity.y = lerp(velocity.y, -_water_speed, _aquatic_acceleration * _delta * 60.0)
+		velocity.y = lerp(velocity.y, -_swimming_speed, _aquatic_acceleration * _delta * 60.0)
 
 	var direction := Input.get_axis("move_left", "move_right")
 	velocity.x = lerp(velocity.x, direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
@@ -155,6 +157,7 @@ func _eject_host() -> void:
 func _save_base_stats() -> void:
 	_base_stats = {
 		"is_a_fish": _is_a_fish,
+		"swimming_speed": _swimming_speed,
 		"max_life": _max_life,
 		"ground_speed": _ground_speed,
 		"ground_jump_force": _ground_jump_force,
@@ -183,6 +186,7 @@ func _apply_stats_from_dictionary(data: Dictionary) -> void:
 	_max_life = new_max_life
 	
 	_is_a_fish = data.get("is_a_fish", _is_a_fish)
+	_swimming_speed = data.get("swimming_speed", _swimming_speed)
 
 	_ground_speed = data.get("ground_speed", _ground_speed)
 	_ground_jump_force = data.get("ground_jump_force", _ground_jump_force)
