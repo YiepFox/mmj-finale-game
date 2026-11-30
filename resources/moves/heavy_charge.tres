@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="HeavyCharge" format=3 uid="uid://ccrnxweciger5"]
+
+[ext_resource type="Script" uid="uid://lu0w2u7vkf1x" path="res://resources/moves/scripting/heavy_charge.gd" id="1_6dnsr"]
+
+[resource]
+script = ExtResource("1_6dnsr")
+metadata/_custom_type_script = "uid://lu0w2u7vkf1x"
