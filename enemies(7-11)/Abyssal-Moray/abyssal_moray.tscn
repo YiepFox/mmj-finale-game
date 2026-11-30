@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c2bcbaonj6usx"]
+
+[ext_resource type="Script" uid="uid://c2u2b1xd1pon4" path="res://enemies(7-11)/Abyssal-Moray/abyssal_moray.gd" id="1_mv4vq"]
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_vqdxn"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_dsr7u"]
+[ext_resource type="Resource" uid="uid://cj0frho2bf4nl" path="res://enemies(7-11)/Abyssal-Moray/moves/lacerating_lunge.tres" id="3_vb7u1"]
+[ext_resource type="Resource" uid="uid://b1ddtnkv7bs3m" path="res://enemies(7-11)/Abyssal-Moray/moves/stealth.tres" id="4_vb7u1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
+size = Vector2(127, 126)
+
+[node name="AbyssalMoray" type="CharacterBody2D" unique_id=759373813]
+collision_layer = 2
+script = ExtResource("1_mv4vq")
+_max_life = 13.0
+_moves = Array[ExtResource("2_dsr7u")]([ExtResource("3_vb7u1"), ExtResource("4_vb7u1")])
+_ground_speed = 30.0
+_ground_jump_force = -5.0
+_ground_acceleration = 0.0
+_ground_push_force = 50.0
+_ground_hop_force = -5.0
+_ground_knockback_duration = 0.1
+_ground_knockback_friction = 200.0
+_water_speed = 350.0
+_swiming_impulse = -200.0
+_water_jump_force = -100.0
+_water_aquatic_acceleration = 0.02
+_water_push_force = 200.0
+_water_hop_force = -80.0
+_water_gravity = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=105692137]
+modulate = Color(0.28627452, 0.3137255, 0.29803923, 1)
+texture = ExtResource("1_vqdxn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1281006431]
+shape = SubResource("RectangleShape2D_57suy")

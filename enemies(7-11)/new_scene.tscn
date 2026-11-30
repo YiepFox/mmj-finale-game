@@ -1,0 +1,45 @@
+[gd_scene format=4 uid="uid://crr23afn5noif"]
+
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_u0n6b"]
+[ext_resource type="PackedScene" uid="uid://c5c4it4vkhdpn" path="res://Scenes/Parasite/parasite.tscn" id="2_vtpoc"]
+[ext_resource type="PackedScene" uid="uid://c2bcbaonj6usx" path="res://enemies(7-11)/Abyssal-Moray/abyssal_moray.tscn" id="3_tgkda"]
+[ext_resource type="PackedScene" uid="uid://bs7rl0atmptxf" path="res://enemies(7-11)/Armored-Hammerhead-Shark/armored_hammerhead_shark.tscn" id="5_jttbs"]
+[ext_resource type="PackedScene" uid="uid://dejvv6ep5tyuq" path="res://enemies(7-11)/Hermit-Crab/hermit_crab.tscn" id="6_8q0g3"]
+[ext_resource type="PackedScene" uid="uid://bkmtfufmo84bg" path="res://enemies(7-11)/Leaping-Frog/leaping_frog.tscn" id="6_v25gm"]
+[ext_resource type="PackedScene" uid="uid://dn8ih0vyhqx6p" path="res://enemies(7-11)/Amphibious-Praying-Mantis/amphibious_praying_mantis.tscn" id="7_v25gm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rdb3a"]
+texture = ExtResource("1_u0n6b")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_57suy"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_rdb3a")
+
+[node name="NewScene" type="Node2D" unique_id=1281508434]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=676649676]
+tile_map_data = PackedByteArray("AAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAD//wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD8/wEAAAAAAAAAAAD7/wEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAD9/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD7/wAAAAAAAAAAAAD7/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAD7/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_57suy")
+
+[node name="Parasite" parent="." unique_id=1549252458 instance=ExtResource("2_vtpoc")]
+position = Vector2(-125, -83)
+
+[node name="AbyssalMoray" parent="." unique_id=759373813 instance=ExtResource("3_tgkda")]
+position = Vector2(246, -134)
+
+[node name="armored_hammerhead_shark" parent="." unique_id=1280087670 instance=ExtResource("5_jttbs")]
+position = Vector2(497, -62)
+
+[node name="HermitCrab" parent="." unique_id=1371315586 instance=ExtResource("6_8q0g3")]
+position = Vector2(925, -117)
+
+[node name="LeapingFrog" parent="." unique_id=1093025279 instance=ExtResource("6_v25gm")]
+position = Vector2(1129, -152)
+
+[node name="AmphibiousPrayingMantis" parent="." unique_id=228988057 instance=ExtResource("7_v25gm")]
+position = Vector2(1409, -128)
