@@ -6,7 +6,6 @@ class_name Enemy
 
 @export_group("fish")
 @export var _is_a_fish: bool = false
-@export var _swimming_speed: float = 300.0
 
 @export_group("Life")
 @export var _max_life: float = 5.0
@@ -109,7 +108,6 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 func get_infection_data() -> Dictionary:
 	var data = {
 		"is_a_fish": _is_a_fish,
-		"swimming_speed": _swimming_speed,
 		
 		"max_life": _max_life,
 		"is_in_water": _is_in_water,
