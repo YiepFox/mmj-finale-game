@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BladeBite" format=3 uid="uid://c3iqxy4jx6b4t"]
+
+[ext_resource type="Script" uid="uid://c2e1302tntq8h" path="res://ennemies/algae eel/moves/blade_bite.gd" id="1_e0cl3"]
+
+[resource]
+script = ExtResource("1_e0cl3")
+_cooldown = 0.4
+metadata/_custom_type_script = "uid://c2e1302tntq8h"

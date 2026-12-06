@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CuttingForceps" format=3 uid="uid://ctmh87f8u5208"]
+
+[ext_resource type="Script" uid="uid://7qfavcpblr5y" path="res://ennemies/Hermit-Crab/moves/cutting_forceps.gd" id="1_tn0xf"]
+
+[resource]
+script = ExtResource("1_tn0xf")
+_cooldown = 0.3
+metadata/_custom_type_script = "uid://7qfavcpblr5y"

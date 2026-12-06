@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PredatoryLeap" format=3 uid="uid://c34i7eu6sc3hp"]
+
+[ext_resource type="Script" uid="uid://bd0w66cn0ni4v" path="res://ennemies/Amphibious-Praying-Mantis/moves/predatory_leap.gd" id="1_4wfw8"]
+
+[resource]
+script = ExtResource("1_4wfw8")
+_cooldown = 2.0
+metadata/_custom_type_script = "uid://bd0w66cn0ni4v"

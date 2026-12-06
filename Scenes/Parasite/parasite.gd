@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Parasite
 
 @export_category("Settings")
 @export var _max_life: float = 5.0
@@ -28,7 +29,7 @@ var _facing_x:float = 1.0
 
 @export_group("Water")
 ## The parasite’s movement in the water
-@export var _water_speed: float = 200.0
+@export var _water_speed: float = 300.0
 ## The parasite’s propulsion within water
 @export var _swiming_impulse: float = -180.0
 ## The gravity underwater
@@ -43,7 +44,7 @@ var _facing_x:float = 1.0
 @export var _water_hop_force: float = -55.0
 @export var _water_knockback_duration: float = 0.28
 ## The higher the value, the heavier the water resistance feels.
-@export var _water_drag: float = 9.0
+@export var _water_drag: float = 3.0
 
 
 ## Check if the player is on dry land
@@ -54,13 +55,13 @@ var _current_enemy: Enemy = null
 var _attack_cooldown: float = 0.0
 ## True if he can attack
 var _can_attack: bool = true
-var _current_health: float = 0.0
+var _current_life: float = 0.0
 var _is_infected: bool = false
 var _base_stats: Dictionary = {}
 
 
 func _ready() -> void:
-	_current_health = _max_life
+	_current_life = _max_life
 	_save_base_stats()
 
 
@@ -117,7 +118,10 @@ func _aquatic_movement(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump"):
 		velocity.y = _water_jump_force if is_on_floor() else _swiming_impulse
-
+	
+	var drag_factor: float = clamp(_water_drag * _delta, 0.0, 1.0)
+	velocity.x = lerp(velocity.x, 0.0, drag_factor)
+	
 	var direction := Input.get_axis("move_left", "move_right")
 	velocity.x = lerp(velocity.x, direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
 	_update_attack_area_facing(direction)
@@ -128,7 +132,6 @@ func _aquatic_fish_movement(_delta: float) -> void:
 	velocity = lerp(velocity, direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
 	_update_attack_area_facing(direction.x)
 	move_and_slide()
-
 
 func _infect_enemy(enemy: Enemy) -> void:
 	if enemy == null or not enemy.has_method("get_infection_data") or not enemy._is_infectable:
@@ -249,10 +252,10 @@ func _on_attack_area_body_exited(body: Node2D) -> void:
 
 func _calculates_infected_current_life(infected_max: float) -> void:
 	if _max_life <= 0.0:
-		_current_health = infected_max
+		_current_life = infected_max
 		return
-	var health_ratio: float = clamp(_current_health / _max_life, 0.0, 1.0)
-	_current_health = health_ratio * infected_max
+	var health_ratio: float = clamp(_current_life / _max_life, 0.0, 1.0)
+	_current_life = health_ratio * infected_max
 
 
 func _infect_animation(_enemy_position, _enemy) -> void:
@@ -286,6 +289,7 @@ func _change_sprite(_enemy) -> void:
 	$Sprite.hide()
 	$Collision.disabled = true
 
+
 func _eject_enemy_sprite() -> void:
 	$Sprite.show()
 	$Collision.disabled = false
@@ -297,3 +301,14 @@ func _eject_enemy_sprite() -> void:
 
 	if has_node("CollisionShape2D"):
 		$CollisionShape2D.queue_free()
+
+
+func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
+	_current_life -= _damage_received
+	if _current_life <= 0:
+		_die()
+		return
+
+
+func _die():
+	queue_free()

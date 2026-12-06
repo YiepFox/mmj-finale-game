@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bfrx0wfhrtevg"]
+
+[ext_resource type="Script" uid="uid://ca7ob7vjnnnp4" path="res://ennemies/Blade Puffer/blade_puffer.gd" id="1_qag2m"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_cg3j7"]
+[ext_resource type="Resource" uid="uid://bn2277vbaw152" path="res://ennemies/Blade Puffer/moves/razor spikes.tres" id="3_t3y76"]
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="4_bsw0r"]
+[ext_resource type="Resource" uid="uid://diwyhdobwj27x" path="res://ennemies/Blade Puffer/moves/inflated dash.tres" id="4_cg3j7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
+size = Vector2(120, 121.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbi8o"]
+size = Vector2(786, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pyrui"]
+size = Vector2(110, 126)
+
+[node name="Blade Puffer" type="CharacterBody2D" unique_id=1228520433]
+collision_layer = 2
+script = ExtResource("1_qag2m")
+_max_life = 10.0
+_moves = Array[ExtResource("2_cg3j7")]([ExtResource("3_t3y76"), ExtResource("4_cg3j7")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
+modulate = Color(0.5300122, 0.7385498, 1, 1)
+texture = ExtResource("4_bsw0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1572308117]
+shape = SubResource("RectangleShape2D_57suy")
+
+[node name="ParasiteDetection" type="Area2D" parent="." unique_id=1441969942]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParasiteDetection" unique_id=1231471243]
+shape = SubResource("RectangleShape2D_sbi8o")
+
+[node name="EnnemyAttackArea" type="Area2D" parent="." unique_id=463727380]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyAttackArea" unique_id=1805742490]
+position = Vector2(55, 0)
+shape = SubResource("RectangleShape2D_pyrui")

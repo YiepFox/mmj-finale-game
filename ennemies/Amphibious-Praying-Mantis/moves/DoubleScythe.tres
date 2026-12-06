@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DoubleScythe" format=3 uid="uid://ctpprve42xcqt"]
+
+[ext_resource type="Script" uid="uid://4ovu3yj34nyv" path="res://ennemies/Amphibious-Praying-Mantis/moves/double_scythe.gd" id="1_e7dha"]
+
+[resource]
+script = ExtResource("1_e7dha")
+_cooldown = 1.2
+metadata/_custom_type_script = "uid://4ovu3yj34nyv"

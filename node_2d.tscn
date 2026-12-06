@@ -1,11 +1,8 @@
 [gd_scene format=4 uid="uid://b5bx1pap8tmj5"]
 
 [ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_epypp"]
-[ext_resource type="PackedScene" uid="uid://dav7tv1nlnqj5" path="res://Scenes/enemy/armored stone fish/armored_stonefish.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://bfrx0wfhrtevg" path="res://ennemies/Blade Puffer/blade_puffer.tscn" id="3_epypp"]
 [ext_resource type="PackedScene" uid="uid://c5c4it4vkhdpn" path="res://Scenes/Parasite/parasite.tscn" id="3_q6r6c"]
-[ext_resource type="PackedScene" uid="uid://caj3v3gxl14op" path="res://Scenes/enemy/rock/rock.tscn" id="4_0hol4"]
-[ext_resource type="PackedScene" uid="uid://bfrx0wfhrtevg" path="res://Scenes/enemy/Blade Puffer/blade_puffer.tscn" id="5_q6r6c"]
-[ext_resource type="PackedScene" uid="uid://cq7rxkglfcat" path="res://Scenes/enemy/pilote_fish/pilote_fish.tscn" id="6_kdubu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kdubu"]
 texture = ExtResource("1_epypp")
@@ -28,18 +25,5 @@ tile_set = SubResource("TileSet_57suy")
 [node name="Parasite" parent="." unique_id=1549252458 instance=ExtResource("3_q6r6c")]
 position = Vector2(213, -116)
 
-[node name="Armored Stonefish" parent="." unique_id=1228520433 instance=ExtResource("3_epypp")]
-position = Vector2(-76, -167)
-
-[node name="rock" parent="." unique_id=1505591015 instance=ExtResource("4_0hol4")]
-position = Vector2(39, -111)
-
-[node name="rock2" parent="." unique_id=230190377 instance=ExtResource("4_0hol4")]
-position = Vector2(535, -163)
-
-[node name="Blade Puffer" parent="." unique_id=413833046 instance=ExtResource("5_q6r6c")]
-position = Vector2(705, -143)
-
-[node name="Pilote fish" parent="." unique_id=1158396080 instance=ExtResource("6_kdubu")]
-position = Vector2(423, -116)
-_max_life = 20.0
+[node name="Blade Puffer" parent="." unique_id=1228520433 instance=ExtResource("3_epypp")]
+position = Vector2(785, -152)

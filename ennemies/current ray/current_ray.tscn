@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b7x0jp5r8n7vd"]
+
+[ext_resource type="Script" uid="uid://bkwdh64107ur7" path="res://ennemies/current ray/current_ray.gd" id="1_cwa70"]
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="4_ofp2w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
+size = Vector2(120, 121.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(446, 272)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
+size = Vector2(128, 124)
+
+[node name="Current Ray" type="CharacterBody2D" unique_id=1228520433]
+collision_layer = 2
+script = ExtResource("1_cwa70")
+_is_a_fish = null
+_swimming_speed = null
+_max_life = null
+_moves = null
+_move_cooldowns = null
+_ground_speed = null
+_ground_jump_force = null
+_ground_acceleration = null
+_ground_push_force = null
+_ground_hop_force = null
+_ground_knockback_duration = null
+_ground_knockback_friction = null
+_water_speed = null
+_swiming_impulse = null
+_water_jump_force = null
+_water_push_force = null
+_water_hop_force = null
+_water_knockback_duration = null
+_water_gravity = null
+_max_water_fall_speed = null
+_water_drag = null
+_is_in_water = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
+modulate = Color(1, 0.23379385, 0.654212, 1)
+texture = ExtResource("4_ofp2w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1572308117]
+shape = SubResource("RectangleShape2D_57suy")
+
+[node name="ParasiteDetection" type="Area2D" parent="." unique_id=1387104652]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParasiteDetection" unique_id=439971860]
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="EnnemyAttackArea" type="Area2D" parent="." unique_id=719989385]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyAttackArea" unique_id=2065558462]
+position = Vector2(82, 0)
+shape = SubResource("RectangleShape2D_k0akp")

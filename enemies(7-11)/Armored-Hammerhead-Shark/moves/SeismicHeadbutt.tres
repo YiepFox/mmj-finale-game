@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="SeismicHeadbutt" format=3 uid="uid://b1e10yvhu85l8"]
-
-[ext_resource type="Script" uid="uid://dpp44e151hjhp" path="res://enemies(7-11)/Armored-Hammerhead-Shark/moves/seismic_headbutt.gd" id="1_ybhuo"]
-
-[resource]
-script = ExtResource("1_ybhuo")
-_move_name = "Seismic Headbutt"
-_cooldown = 5.0
-metadata/_custom_type_script = "uid://dpp44e151hjhp"

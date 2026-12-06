@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HighHeelBoost" format=3 uid="uid://d1voyhvnyndep"]
+
+[ext_resource type="Script" uid="uid://cxrbhli0nitok" path="res://ennemies/Leaping-Frog/moves/high-heel_boost.gd" id="1_lqe18"]
+
+[resource]
+script = ExtResource("1_lqe18")
+_cooldown = 1.0
+_is_special = true
+metadata/_custom_type_script = "uid://cxrbhli0nitok"

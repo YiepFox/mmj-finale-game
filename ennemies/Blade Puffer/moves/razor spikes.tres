@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RazorSpikes" format=3 uid="uid://bn2277vbaw152"]
+
+[ext_resource type="Script" uid="uid://dvqusnh6rki6i" path="res://ennemies/Blade Puffer/moves/razor_spikes.gd" id="1_418tn"]
+
+[resource]
+script = ExtResource("1_418tn")
+metadata/_custom_type_script = "uid://dvqusnh6rki6i"

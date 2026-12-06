@@ -11,7 +11,29 @@ size = Vector2(120, 121.5)
 [node name="Frog" type="CharacterBody2D" unique_id=1228520433]
 collision_layer = 2
 script = ExtResource("1_8vgkj")
+_is_a_fish = null
+_swimming_speed = null
+_max_life = null
 _moves = Array[ExtResource("2_dnbgh")]([ExtResource("3_kmf8b")])
+_move_cooldowns = null
+_ground_speed = null
+_ground_jump_force = null
+_ground_acceleration = null
+_ground_push_force = null
+_ground_hop_force = null
+_ground_knockback_duration = null
+_ground_knockback_friction = null
+_water_speed = null
+_swiming_impulse = null
+_water_jump_force = null
+_water_aquatic_acceleration = null
+_water_push_force = null
+_water_hop_force = null
+_water_knockback_duration = null
+_water_gravity = null
+_max_water_fall_speed = null
+_water_drag = null
+_is_in_water = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(1.92523e-07, 0.7579374, 0.022108572, 1)

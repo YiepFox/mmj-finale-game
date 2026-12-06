@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="LaceratingLunge" format=3 uid="uid://cj0frho2bf4nl"]
-
-[ext_resource type="Script" uid="uid://da4uh5a7tlejq" path="res://enemies(7-11)/Abyssal-Moray/moves/lacerating_lunge.gd" id="1_7qacm"]
-
-[resource]
-script = ExtResource("1_7qacm")
-_cooldown = 1.0
-metadata/_custom_type_script = "uid://da4uh5a7tlejq"

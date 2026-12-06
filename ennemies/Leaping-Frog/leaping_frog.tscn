@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bkmtfufmo84bg"]
+
+[ext_resource type="Script" uid="uid://w8b233oy7khd" path="res://ennemies/Leaping-Frog/leaping_frog.gd" id="1_o1pwa"]
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="2_25ua7"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_c6xln"]
+[ext_resource type="Resource" uid="uid://bdiunkom1cmwg" path="res://ennemies/Leaping-Frog/moves/DoNothing.tres" id="3_lxcyd"]
+[ext_resource type="Resource" uid="uid://d1voyhvnyndep" path="res://ennemies/Leaping-Frog/moves/HighHeelBoost.tres" id="4_o22fs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
+size = Vector2(122, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(808, 302)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
+size = Vector2(110, 120)
+
+[node name="LeapingFrog" type="CharacterBody2D" unique_id=1093025279]
+collision_layer = 2
+script = ExtResource("1_o1pwa")
+_max_life = 18.0
+_moves = Array[ExtResource("2_c6xln")]([ExtResource("3_lxcyd"), ExtResource("4_o22fs")])
+_ground_speed = 400.0
+_ground_jump_force = -500.0
+_ground_push_force = 150.0
+_ground_hop_force = -25.0
+_ground_knockback_duration = 0.08
+_ground_knockback_friction = 500.0
+_water_speed = 250.0
+_swiming_impulse = -280.0
+_water_jump_force = -350.0
+_water_push_force = 150.0
+_water_hop_force = -25.0
+_water_knockback_duration = 0.18
+_water_gravity = 310.0
+_max_water_fall_speed = 230.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1292033309]
+modulate = Color(0, 1, 0, 1)
+texture = ExtResource("2_25ua7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=581742865]
+shape = SubResource("RectangleShape2D_57suy")
+
+[node name="ParasiteDetection" type="Area2D" parent="." unique_id=818226855]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParasiteDetection" unique_id=1868671560]
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="EnnemyAttackArea" type="Area2D" parent="." unique_id=503361437]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyAttackArea" unique_id=707812771]
+position = Vector2(72, 0)
+shape = SubResource("RectangleShape2D_k0akp")

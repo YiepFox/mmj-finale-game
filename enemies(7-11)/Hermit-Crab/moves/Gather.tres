@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="Gather" format=3 uid="uid://dtycx03xpw1px"]
-
-[ext_resource type="Script" uid="uid://bilbr4ey3xuag" path="res://enemies(7-11)/Hermit-Crab/moves/gather.gd" id="1_ofq0y"]
-
-[resource]
-script = ExtResource("1_ofq0y")
-_is_special = true
-metadata/_custom_type_script = "uid://bilbr4ey3xuag"
