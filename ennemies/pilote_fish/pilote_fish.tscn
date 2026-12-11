@@ -7,7 +7,7 @@
 size = Vector2(120, 121.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
-size = Vector2(930, 464)
+size = Vector2(548, 284)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fo56g"]
 size = Vector2(122, 126)
@@ -15,6 +15,8 @@ size = Vector2(122, 126)
 [node name="Pilote fish" type="CharacterBody2D" unique_id=1228520433]
 collision_layer = 2
 script = ExtResource("1_06c0k")
+_brain_path = "res://ennemies brains/pilote fish/brain.json"
+_training_data_path = "res://ennemies brains/pilote fish/training_data.json"
 _is_a_fish = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]

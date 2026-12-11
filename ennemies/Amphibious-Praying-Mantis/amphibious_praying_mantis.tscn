@@ -18,6 +18,8 @@ size = Vector2(110, 132)
 [node name="AmphibiousPrayingMantis" type="CharacterBody2D" unique_id=228988057]
 collision_layer = 2
 script = ExtResource("1_3t1vd")
+_brain_path = "res://ennemies brains/amphibious mantis/brain.json"
+_training_data_path = "res://ennemies brains/amphibious mantis/training_data.json"
 _max_life = 20.0
 _moves = Array[ExtResource("2_jqh3q")]([ExtResource("3_dkv6n"), ExtResource("4_dkv6n")])
 _ground_speed = 500.0

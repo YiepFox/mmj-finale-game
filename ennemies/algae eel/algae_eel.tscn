@@ -17,28 +17,12 @@ size = Vector2(110, 126)
 [node name="algae Eel" type="CharacterBody2D" unique_id=1228520433]
 collision_layer = 2
 script = ExtResource("1_5avbf")
-_is_a_fish = null
-_swimming_speed = null
+_brain_path = "res://ennemies brains/algae eel/brain.json"
+_training_data_path = "res://ennemies brains/algae eel/training_data.json"
 _max_life = 15.0
 _moves = Array[ExtResource("2_x8ywl")]([ExtResource("3_yhyog")])
-_move_cooldowns = null
 _ground_speed = 350.0
 _ground_jump_force = -250.0
-_ground_acceleration = null
-_ground_push_force = null
-_ground_hop_force = null
-_ground_knockback_duration = null
-_ground_knockback_friction = null
-_water_speed = null
-_swiming_impulse = null
-_water_jump_force = null
-_water_push_force = null
-_water_hop_force = null
-_water_knockback_duration = null
-_water_gravity = null
-_max_water_fall_speed = null
-_water_drag = null
-_is_in_water = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(1, 0.3710753, 0.52749604, 1)

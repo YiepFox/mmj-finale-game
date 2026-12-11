@@ -15,9 +15,14 @@ size = Vector2(786, 380)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pyrui"]
 size = Vector2(110, 126)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_x15ge"]
+radius = 277.06497
+
 [node name="Blade Puffer" type="CharacterBody2D" unique_id=1228520433]
 collision_layer = 2
 script = ExtResource("1_qag2m")
+_brain_path = "res://ennemies brains/blade puffer/brain.json"
+_training_data_path = "res://ennemies brains/blade puffer/training_data.json"
 _max_life = 10.0
 _moves = Array[ExtResource("2_cg3j7")]([ExtResource("3_t3y76"), ExtResource("4_cg3j7")])
 
@@ -42,3 +47,12 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyAttackArea" unique_id=1805742490]
 position = Vector2(55, 0)
 shape = SubResource("RectangleShape2D_pyrui")
+
+[node name="move0_area" type="Area2D" parent="." unique_id=336535085]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="move0_area" unique_id=134815734]
+shape = SubResource("CircleShape2D_x15ge")
+
+[connection signal="body_entered" from="move0_area" to="." method="_on_move_0_area_body_entered"]

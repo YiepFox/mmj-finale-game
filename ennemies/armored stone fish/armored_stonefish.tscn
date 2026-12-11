@@ -17,28 +17,11 @@ size = Vector2(126, 128)
 [node name="Armored Stonefish" type="CharacterBody2D" unique_id=1228520433]
 collision_layer = 2
 script = ExtResource("1_xe1pf")
-_is_a_fish = null
-_swimming_speed = null
+_brain_path = "res://ennemies brains/armored stone fish/brain.json"
+_training_data_path = "res://ennemies brains/armored stone fish/training_data.json"
+_is_a_fish = true
 _max_life = 30.0
 _moves = Array[ExtResource("2_xl3qr")]([ExtResource("3_ufok4")])
-_move_cooldowns = null
-_ground_speed = null
-_ground_jump_force = null
-_ground_acceleration = null
-_ground_push_force = null
-_ground_hop_force = null
-_ground_knockback_duration = null
-_ground_knockback_friction = null
-_water_speed = null
-_swiming_impulse = null
-_water_jump_force = null
-_water_push_force = null
-_water_hop_force = null
-_water_knockback_duration = null
-_water_gravity = null
-_max_water_fall_speed = null
-_water_drag = null
-_is_in_water = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(0.9882353, 0, 0, 1)

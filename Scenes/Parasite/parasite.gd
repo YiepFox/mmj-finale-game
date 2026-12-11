@@ -210,8 +210,8 @@ func _apply_stats_from_dictionary(data: Dictionary) -> void:
 			if raw_moves[i] is CreatureMove:
 				_moves.append(raw_moves[i])
 
-	if data.has("is_in_water"):
-		_is_in_ground = not data["is_in_water"]
+	if data.has("is_in_ground"):
+		_is_in_ground = data["is_in_ground"]
 
 
 func _update_attack_area_facing(direction: float) -> void:
@@ -304,6 +304,7 @@ func _eject_enemy_sprite() -> void:
 
 
 func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
+	_play_hit_flash()
 	_current_life -= _damage_received
 	if _current_life <= 0:
 		_die()
@@ -311,4 +312,10 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 
 
 func _die():
-	queue_free()
+	pass
+
+
+func _play_hit_flash() -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "modulate", Color8(255, 80, 64), 0.1).set_trans(Tween.TRANS_EXPO)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.25).set_trans(Tween.TRANS_QUAD)

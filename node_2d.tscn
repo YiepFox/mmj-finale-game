@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://b5bx1pap8tmj5"]
 
 [ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_epypp"]
-[ext_resource type="PackedScene" uid="uid://bfrx0wfhrtevg" path="res://ennemies/Blade Puffer/blade_puffer.tscn" id="3_epypp"]
 [ext_resource type="PackedScene" uid="uid://c5c4it4vkhdpn" path="res://Scenes/Parasite/parasite.tscn" id="3_q6r6c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kdubu"]
@@ -23,7 +22,4 @@ tile_map_data = PackedByteArray("AAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAA
 tile_set = SubResource("TileSet_57suy")
 
 [node name="Parasite" parent="." unique_id=1549252458 instance=ExtResource("3_q6r6c")]
-position = Vector2(213, -116)
-
-[node name="Blade Puffer" parent="." unique_id=1228520433 instance=ExtResource("3_epypp")]
-position = Vector2(785, -152)
+position = Vector2(638, -118)

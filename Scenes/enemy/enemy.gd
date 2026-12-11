@@ -4,11 +4,21 @@ class_name Enemy
 enum Actions {
 	MOVE_RIGHT,
 	MOVE_LEFT,
-	JUMP,
-	MOVE1,
-	MOVE2,
-	NONE
+	NONE,
+	JUMP
 }
+
+enum FishActions {
+	MOVE_RIGHT,
+	MOVE_LEFT,
+	NONE,
+	MOVE_UP,
+	MOVE_DOWN
+}
+
+@export_group("brain")
+@export_file("*.json") var _brain_path
+@export_file("*.json") var _training_data_path
 
 @warning_ignore("unused_private_class_variable")
 @export var _is_infectable:bool = true
@@ -22,6 +32,8 @@ enum Actions {
 @export_group("Moves")
 @export var _moves:Array[CreatureMove] = []
 @export var _move_cooldowns:Array[float] = [0.0, 0.0]
+@export var _move_delay: float = 0.7
+var _timer: float
 
 @export_group("Ground")
 @export var _ground_speed: float = 300.0
@@ -31,6 +43,7 @@ enum Actions {
 @export var _ground_hop_force: float = -150.0
 @export var _ground_knockback_duration: float = 0.18
 @export var _ground_knockback_friction: float = 1200.0
+@export var _is_in_ground: bool = false
 
 @export_group("Water")
 @export var _water_speed: float = 300.0
@@ -44,7 +57,6 @@ enum Actions {
 @export var _max_water_fall_speed: float = 130.0
 ## The higher the value, the heavier the water resistance feels.
 @export var _water_drag: float = 3.0
-@export var _is_in_water: bool = true
 
 var _parasite = null
 var _parasite_attack = null
@@ -63,16 +75,16 @@ var _training_data: Dictionary = {
 }
 
 var _direction = 0
+var _fish_direction: Vector2 = Vector2.ZERO
 var _jump = false
 
 var _facing_x: float = 1.0
 
-
 func _ready() -> void:
+	_timer = _move_delay
 	_decision_timer = _decision_default_delay
-	_current_life = _max_life
-	_read_json_brain("res://ennemies brains/brain1.json")
-	"""var data = _read_training_data("res://ennemies brains/training_data.json")
+	_read_json_brain(_brain_path)
+	"""var data = _read_training_data(_training_data_path)
 	_learn(0.1, data["inputs"], data["target"])"""
 	
 	if has_node("ParasiteDetection"):
@@ -88,7 +100,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
-		_is_in_water = not _is_in_water
+		_is_in_ground = not _is_in_ground
 
 	if _knockback_timer > 0.0:
 		_knockback_timer -= delta
@@ -97,8 +109,11 @@ func _physics_process(delta: float) -> void:
 		if _move_cooldowns[i] > 0.0:
 			_move_cooldowns[i] = maxf(0.0, _move_cooldowns[i] - delta)
 
-	if _is_in_water:
-		_apply_water_physics(delta)
+	if not _is_in_ground:
+		if _is_a_fish:
+			_aquatic_fish_movement(delta)
+		else:
+			_apply_water_physics(delta)
 	else:
 		_apply_ground_physics(delta)
 	
@@ -109,7 +124,6 @@ func _physics_process(delta: float) -> void:
 			"""_training_data["inputs"].append(_get_inputs(_parasite))
 			var t: int = 0
 			if Input.is_action_pressed("ui_right"):
-				print("Lets goooooo")
 				_training_data["target"].append(Actions.MOVE_RIGHT)
 				t = Actions.MOVE_RIGHT
 			elif Input.is_action_pressed("ui_left"):
@@ -118,21 +132,42 @@ func _physics_process(delta: float) -> void:
 			elif Input.is_action_pressed("ui_up"):
 				_training_data["target"].append(Actions.JUMP)
 				t = Actions.JUMP
-			elif Input.is_action_pressed("ui_page_down"):
-				_training_data["target"].append(Actions.MOVE1)
-				t = Actions.MOVE1
-			elif Input.is_action_pressed("ui_page_up"):
-				_training_data["target"].append(Actions.MOVE2)
-				t = Actions.MOVE2
 			else:
 				_training_data["target"].append(Actions.NONE)
 				t = Actions.NONE
 			
-			_save_training_data("res://ennemies brains/training_data.json")
+			_save_training_data(_training_data_path)
 			_act(t)"""
-			_act(_predict(_get_inputs(_parasite)))
+			
+			
+			"""_training_data["inputs"].append(_get_inputs(_parasite))
+			var t: int = 0
+			if Input.is_action_pressed("ui_right"):
+				_training_data["target"].append(FishActions.MOVE_RIGHT)
+				t = FishActions.MOVE_RIGHT
+			elif Input.is_action_pressed("ui_left"):
+				_training_data["target"].append(FishActions.MOVE_LEFT)
+				t = FishActions.MOVE_LEFT
+			elif Input.is_action_pressed("ui_up"):
+				_training_data["target"].append(FishActions.MOVE_UP)
+				t = FishActions.MOVE_UP
+			elif Input.is_action_pressed("ui_down"):
+				_training_data["target"].append(FishActions.MOVE_DOWN)
+				t = FishActions.MOVE_DOWN
+			else:
+				_training_data["target"].append(FishActions.NONE)
+				t = FishActions.NONE
+			
+			_save_training_data(_training_data_path)
+			_fish_act(t)"""
+			
+			if _is_a_fish:
+				_fish_act(_predict(_get_inputs(_parasite)))
+			else:
+				_act(_predict(_get_inputs(_parasite)))
 		else:
 			_jump = false
+			_fish_direction = Vector2.ZERO
 			_direction = 0.0
 		_decision_timer = _decision_default_delay
 	
@@ -147,7 +182,11 @@ func _apply_ground_physics(_delta: float) -> void:
 	if _knockback_timer > 0.0 or is_on_floor():
 		velocity.x = move_toward(velocity.x, 0.0, _ground_knockback_friction * _delta)
 	
-	velocity.x = lerp(velocity.x, _direction * _ground_speed, _ground_acceleration * _delta * 60.0)
+	if _is_a_fish:
+		velocity.x = lerp(velocity.x, _fish_direction.x * _ground_speed, _ground_acceleration * _delta * 60.0)
+	else:
+		velocity.x = lerp(velocity.x, _direction * _ground_speed, _ground_acceleration * _delta * 60.0)
+
 
 func _apply_water_physics(_delta: float) -> void:
 	# Limited gravity in water
@@ -167,6 +206,13 @@ func _apply_water_physics(_delta: float) -> void:
 	velocity.x = lerp(velocity.x, _direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
 
 
+func _aquatic_fish_movement(_delta: float) -> void:
+	velocity = lerp(velocity, _fish_direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
+	_update_attack_area_facing(_fish_direction.x)
+	move_and_slide()
+
+
+
 func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 	_current_life -= _damage_received
 	if _current_life <= 0:
@@ -177,7 +223,7 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 	if dir_x == 0.0:
 		dir_x = 1.0
 
-	if _is_in_water:
+	if not _is_in_ground:
 		velocity.x = dir_x * _water_push_force
 		velocity.y = _water_hop_force
 		_knockback_timer = _water_knockback_duration
@@ -194,7 +240,7 @@ func get_infection_data() -> Dictionary:
 		"is_a_fish": _is_a_fish,
 		
 		"max_life": _max_life,
-		"is_in_water": _is_in_water,
+		"is_in_ground": _is_in_ground,
 		
 		"ground_speed": _ground_speed,
 		"ground_jump_force": _ground_jump_force,
@@ -237,7 +283,13 @@ func _die() -> void:
 func _create_network() -> void:
 	_create_layer(4, 4)
 	_create_layer(8, 4)
-	_create_layer(6, 8)
+	_create_layer(4, 8)
+
+
+func _create_fish_network() -> void:
+	_create_layer(4, 4)
+	_create_layer(8, 4)
+	_create_layer(5, 8)
 
 
 func _create_layer(x, inputs) -> void:
@@ -257,11 +309,15 @@ func _learn(_learning_rate: float, _inputs: Array, _target: Array) -> void:
 	
 	for epoch in range(1000):
 		await get_tree().process_frame
-		if epoch%1000 == 0:
+		if epoch%100 == 0:
 			print("epoch: ", epoch)
 			print("\n", _w)
 		for t in range(_inputs.size()):
-			var target = _create_target(_target[t])
+			var target
+			if _is_a_fish:
+				target = _create_target(_target[t], FishActions.size())
+			else:
+				target = _create_target(_target[t], Actions.size())
 			var outputs: Array = _predict(_inputs[t])
 			var deltas: Array = []
 			deltas.resize(_w.size())
@@ -287,12 +343,12 @@ func _learn(_learning_rate: float, _inputs: Array, _target: Array) -> void:
 					
 					var activation: float = _activations[layer][neuron]
 					var delta: float = error * _ReLU_derivate(activation)
-
+					
 					deltas[layer].append(delta)
 					
 			for layer in range(_w.size()):
 				var previous: Array
-
+				
 				if layer == 0:
 					previous = _inputs[t]
 				else:
@@ -306,7 +362,7 @@ func _learn(_learning_rate: float, _inputs: Array, _target: Array) -> void:
 						
 					_b[layer][neuron] -= _learning_rate * delta
 	print("leeeeets gooooooooooooooooo")
-	_save_brain("res://ennemies brains/brain1.json")
+	_save_brain(_brain_path)
 
 func _predict(_Inputs: Array):
 	_activations.clear()
@@ -341,11 +397,11 @@ func _sigmoid_derivate(_x: float) -> float:
 
 
 func _ReLU(_x: float):
-	return max(0, _x)
+	return maxf(0.01 * _x, _x)
 
 
 func _ReLU_derivate(_x: float):
-	return 1.0 if _x > 0.0 else 0.0
+	return 1.0 if _x > 0.0 else 0.01
 
 
 func _sum(_list: Array) -> float:
@@ -363,9 +419,9 @@ func _action_index(_outputs: Array) -> int:
 	return x
 
 
-func _create_target(_index) -> Array:
+func _create_target(_index, _size) -> Array:
 	var list = []
-	for i in range(Actions.size()):
+	for i in range(_size):
 		list.append(0.0)
 	list[_index] = 1.0
 	return list
@@ -393,6 +449,7 @@ func _update_attack_area_facing(direction: float) -> void:
 
 
 func _act(output):
+	_direction = 0
 	var action = output
 	if typeof(action) == TYPE_ARRAY:
 		action = _action_index(action)
@@ -403,30 +460,35 @@ func _act(output):
 		Actions.MOVE_LEFT:
 			print("MOVE_LEFT")
 			_direction = -1
-		Actions.JUMP:
-			print("JUMP")
-			_jump = true
-		Actions.MOVE1:
-			print("MOVE1")
-			if _moves[0] and _moves[0].resource_path != "res://resources/moves/none.tres":
-				var ctx := {
-					"facing_x": _facing_x,
-					"target": _parasite_attack
-				}
-				_moves[0]._execute(self, ctx)
-		Actions.MOVE2:
-			if _moves.size() > 1:
-				print("MOVE2")
-				if _moves[1] and _moves[1].resource_path != "res://resources/moves/none.tres":
-					var ctx := {
-						"facing_x": _facing_x,
-						"target": _parasite_attack
-					}
-					_moves[1]._execute(self, ctx)
+		
 		Actions.NONE:
 			print("NONE")
 			return
+		Actions.JUMP:
+			print("JUMP")
+			_jump = true
 
+
+func _fish_act(output):
+	var action = output
+	if typeof(action) == TYPE_ARRAY:
+		action = _action_index(action)
+	match action:
+		FishActions.MOVE_RIGHT:
+			print("MOVE RIGHT")
+			_fish_direction = Vector2.RIGHT
+		FishActions.MOVE_LEFT:
+			print("MOVE_LEFT")
+			_fish_direction = Vector2.LEFT
+		FishActions.NONE:
+			print("NONE")
+			_fish_direction = Vector2.ZERO
+		FishActions.MOVE_UP:
+			print("MOVE_UP")
+			_fish_direction = Vector2.UP
+		FishActions.MOVE_DOWN:
+			print("MOVE_DOWN")
+			_fish_direction = Vector2.DOWN
 
 func _read_json_brain(path):
 	var file = FileAccess.open(path, FileAccess.READ)
@@ -478,3 +540,19 @@ func _on_body_attack_entered(body: Node2D):
 func _on_body_attack_exited(body: Node2D):
 	if body is Parasite:
 		_parasite_attack = null
+
+
+func _try_use_move(_slot:int) -> bool:
+	if _slot < 0 or _slot >= _moves.size() or _slot >= 2:
+		return false
+	var move := _moves[_slot]
+	if move == null or _move_cooldowns[_slot] > 0.0:
+		return false
+	
+	_move_cooldowns[_slot] = move._cooldown
+	var ctx := {
+		"facing_x": _facing_x,
+		"target": _parasite_attack
+	}
+	move._execute(self, ctx)
+	return true

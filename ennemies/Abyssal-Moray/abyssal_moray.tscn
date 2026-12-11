@@ -10,7 +10,7 @@
 size = Vector2(127, 126)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
-size = Vector2(748, 362)
+size = Vector2(1166, 662)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
 size = Vector2(104, 126)
@@ -18,6 +18,9 @@ size = Vector2(104, 126)
 [node name="AbyssalMoray" type="CharacterBody2D" unique_id=759373813]
 collision_layer = 2
 script = ExtResource("1_mv4vq")
+_brain_path = "res://ennemies brains/abyssal moray/brain.json"
+_training_data_path = "res://ennemies brains/abyssal moray/training_data.json"
+_is_a_fish = true
 _max_life = 13.0
 _moves = Array[ExtResource("2_dsr7u")]([ExtResource("3_vb7u1"), ExtResource("4_vb7u1")])
 _ground_speed = 30.0

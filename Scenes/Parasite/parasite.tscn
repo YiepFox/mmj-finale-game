@@ -14,6 +14,7 @@ size = Vector2(124.5, 128)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_xee50")
+_max_life = 1000.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1618769725]
 texture = ExtResource("1_ngxf3")

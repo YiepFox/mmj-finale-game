@@ -10,7 +10,7 @@
 size = Vector2(122, 122)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
-size = Vector2(652, 316)
+size = Vector2(1068, 606)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
 size = Vector2(122, 126)
@@ -18,6 +18,9 @@ size = Vector2(122, 126)
 [node name="armored_hammerhead_shark" type="CharacterBody2D" unique_id=1280087670]
 collision_layer = 2
 script = ExtResource("1_dr1a2")
+_brain_path = "res://ennemies brains/armored hammerhead shark/brain.json"
+_training_data_path = "res://ennemies brains/armored hammerhead shark/training_data.json"
+_is_a_fish = true
 _max_life = 55.0
 _moves = Array[ExtResource("2_esh21")]([ExtResource("3_u7li7"), ExtResource("4_yxci3")])
 _ground_speed = 100.0

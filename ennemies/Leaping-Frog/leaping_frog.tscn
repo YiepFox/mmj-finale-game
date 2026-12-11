@@ -18,6 +18,8 @@ size = Vector2(110, 120)
 [node name="LeapingFrog" type="CharacterBody2D" unique_id=1093025279]
 collision_layer = 2
 script = ExtResource("1_o1pwa")
+_brain_path = "res://ennemies brains/leaping frog/brain.json"
+_training_data_path = "res://ennemies brains/leaping frog/training_data.json"
 _max_life = 18.0
 _moves = Array[ExtResource("2_c6xln")]([ExtResource("3_lxcyd"), ExtResource("4_o22fs")])
 _ground_speed = 400.0
