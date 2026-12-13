@@ -3,6 +3,7 @@ class_name  DoubleScythe
 
 @export var _damage:float = 9.0
 @export var _dash_force:float = 100
+@export var _attack_delay: float = 0.5
 const _MAX_ATTAC_TIME:float = 2
 
 func _execute(_user:Node2D, _context: Dictionary = {}) -> void:
@@ -17,4 +18,4 @@ func _execute(_user:Node2D, _context: Dictionary = {}) -> void:
 	for i in range(_MAX_ATTAC_TIME):
 		if target and target.has_method("_take_damage"):
 			target._take_damage(_damage, _user.global_position)
-			print("Sice ", i)
+			await target.get_tree().create_timer(_attack_delay).timeout

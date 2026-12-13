@@ -3,6 +3,7 @@ class_name Parasite
 
 @export_category("Settings")
 @export var _max_life: float = 5.0
+@export var _respawn_lifes:int = 3
 
 @export_group("fish")
 var _is_a_fish: bool = false
@@ -62,6 +63,8 @@ var _is_infected: bool = false
 var _base_stats: Dictionary = {}
 var _creature_type = "parasite"
 var _can_move_attack = true
+var _knockback_timer: float = 0.0
+var _is_dead = false
 
 
 func _ready() -> void:
@@ -72,6 +75,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	print(_current_life)
 	if Input.is_action_just_pressed("infect"):
 		if _current_enemy and not _is_infected:
 			_infect_enemy(_current_enemy)
@@ -328,10 +332,32 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 	if _current_life <= 0:
 		_die()
 		return
+	
+	var dir_x: float = sign(global_position.x - _from_position.x)
+	if dir_x == 0.0:
+		dir_x = 1.0
+	
+	if not _is_in_ground:
+		velocity.x = dir_x * _water_push_force
+		velocity.y = _water_hop_force
+		_knockback_timer = _water_knockback_duration
+	else:
+		velocity.x = dir_x * _ground_push_force
+		velocity.y = _ground_hop_force
+		_knockback_timer = _ground_knockback_duration
 
 
 func _die():
-	pass
+	if _is_dead:
+		return
+	_is_dead = true
+	_respawn_lifes -= 1
+	if _respawn_lifes <= 0:
+		if get_tree():
+			get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
+	else:
+		if get_tree():
+			get_tree().call_deferred("reload_current_scene")
 
 
 func _play_hit_flash() -> void:

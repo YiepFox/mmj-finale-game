@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b5bx1pap8tmj5"]
 
 [ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_epypp"]
-[ext_resource type="PackedScene" uid="uid://c2bcbaonj6usx" path="res://ennemies/Abyssal-Moray/abyssal_moray.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://c24y00756by6d" path="res://ennemies/praying mantis BOSS/BOSS.tscn" id="3_epypp"]
 [ext_resource type="PackedScene" uid="uid://c5c4it4vkhdpn" path="res://Scenes/Parasite/parasite.tscn" id="3_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://bfrx0wfhrtevg" path="res://ennemies/Blade Puffer/blade_puffer.tscn" id="4_0hol4"]
 
@@ -20,14 +20,13 @@ sources/0 = SubResource("TileSetAtlasSource_kdubu")
 [node name="Node2D" type="Node2D" unique_id=290241030]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=132060240]
-tile_map_data = PackedByteArray("AAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAD+/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAD8/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAD6/wAAAAAAAAAAAAD5/wAAAAAAAAAAAAD4/wAAAAAAAAAAAAD3/wAAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAD+/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_57suy")
 
 [node name="Parasite" parent="." unique_id=1549252458 instance=ExtResource("3_q6r6c")]
-position = Vector2(638, -118)
+position = Vector2(204, -109)
 
-[node name="AbyssalMoray" parent="." unique_id=759373813 instance=ExtResource("3_epypp")]
-position = Vector2(25, -133)
+[node name="PrayingMantis BOSS" parent="." unique_id=228988057 instance=ExtResource("3_epypp")]
+position = Vector2(1044, -200)
 
 [node name="Blade Puffer" parent="." unique_id=1228520433 instance=ExtResource("4_0hol4")]
-position = Vector2(-825, -167)
