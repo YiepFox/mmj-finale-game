@@ -32,11 +32,13 @@ enum FishActions {
 @export_group("Moves")
 @export var _moves:Array[CreatureMove] = []
 @export var _move_cooldowns:Array[float] = [0.0, 0.0]
-@export var _move_delay: float = 0.7
+@export var _move_delay: float = 0.5
+var _can_move_attack = true
 var _timer: float
 
 @export_group("Ground")
-@export var _ground_speed: float = 300.0
+@export var _default_ground_speed: float = 300.0
+var _ground_speed: float
 @export var _ground_jump_force: float = -300.0
 @export var _ground_acceleration: float = 0.2
 @export var _ground_push_force: float = 350.0
@@ -46,7 +48,8 @@ var _timer: float
 @export var _is_in_ground: bool = false
 
 @export_group("Water")
-@export var _water_speed: float = 300.0
+@export var _default_water_speed: float = 300.0
+var _water_speed: float
 @export var _swiming_impulse: float = -180.0
 @export var _water_jump_force: float = -250.0
 @export var _aquatic_acceleration: float = 0.05
@@ -80,7 +83,23 @@ var _jump = false
 
 var _facing_x: float = 1.0
 
+@export_group("Combo")
+
+var _combo = 0
+var _combo_timer = 0.0
+var _is_combo: bool = false
+
+var _paralyse_timer = 0.0
+var _is_paralised: bool = false
+
+@export var _combo_max_interval: float = 0.8
+@export var _final_combo: int = 3
+@export var _paralysed_time: float = 3.0
+
 func _ready() -> void:
+	_water_speed = _default_water_speed
+	_ground_speed = _default_ground_speed
+	_current_life = _max_life
 	_timer = _move_delay
 	_decision_timer = _decision_default_delay
 	_read_json_brain(_brain_path)
@@ -116,6 +135,18 @@ func _physics_process(delta: float) -> void:
 			_apply_water_physics(delta)
 	else:
 		_apply_ground_physics(delta)
+	
+	if _is_combo:
+		_combo_timer -= delta
+		if _combo_timer <= 0:
+			_is_combo = false
+	
+	if _is_paralised:
+		modulate.a = 0.7
+		_paralyse_timer -= delta
+		if _paralyse_timer <= 0:
+			_is_paralised = false
+			modulate.a = 1.0
 	
 	_decision_timer -= delta
 	if _decision_timer <= 0.0:
@@ -218,11 +249,26 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 	if _current_life <= 0:
 		_die()
 		return
-
+		
+	if not _combo_timer <= 0.0 and _is_combo:
+		_combo += 1
+		_combo_timer = _combo_max_interval
+	else:
+		_combo = 0
+		_combo_timer = _combo_max_interval
+	_is_combo = true
+	if _combo >= _final_combo:
+		_combo = 0
+		_is_combo = false
+		_combo_timer = _combo_max_interval
+		
+		_paralyse_timer = _paralysed_time
+		_is_paralised = true
+	
 	var dir_x: float = sign(global_position.x - _from_position.x)
 	if dir_x == 0.0:
 		dir_x = 1.0
-
+	
 	if not _is_in_ground:
 		velocity.x = dir_x * _water_push_force
 		velocity.y = _water_hop_force
@@ -233,7 +279,7 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 		_knockback_timer = _ground_knockback_duration
 
 	_play_hit_flash()
-	
+
 
 func get_infection_data() -> Dictionary:
 	var data = {
@@ -242,7 +288,7 @@ func get_infection_data() -> Dictionary:
 		"max_life": _max_life,
 		"is_in_ground": _is_in_ground,
 		
-		"ground_speed": _ground_speed,
+		"ground_speed": _default_ground_speed,
 		"ground_jump_force": _ground_jump_force,
 		"ground_acceleration": _ground_acceleration,
 		"ground_push_force": _ground_push_force,
@@ -250,7 +296,7 @@ func get_infection_data() -> Dictionary:
 		"ground_knockback_duration": _ground_knockback_duration,
 		"ground_knockback_friction": _ground_knockback_friction,
 		
-		"water_speed": _water_speed,
+		"water_speed": _default_water_speed,
 		"swiming_impulse": _swiming_impulse,
 		"water_jump_force": _water_jump_force,
 		"aquatic_acceleration": _aquatic_acceleration,
@@ -450,6 +496,8 @@ func _update_attack_area_facing(direction: float) -> void:
 
 func _act(output):
 	_direction = 0
+	if _is_paralised or _parasite.modulate.a <= 0.4:
+		return
 	var action = output
 	if typeof(action) == TYPE_ARRAY:
 		action = _action_index(action)
@@ -460,7 +508,6 @@ func _act(output):
 		Actions.MOVE_LEFT:
 			print("MOVE_LEFT")
 			_direction = -1
-		
 		Actions.NONE:
 			print("NONE")
 			return
@@ -470,6 +517,9 @@ func _act(output):
 
 
 func _fish_act(output):
+	_fish_direction = Vector2.ZERO
+	if _is_paralised or _parasite.modulate.a <= 0.4:
+		return
 	var action = output
 	if typeof(action) == TYPE_ARRAY:
 		action = _action_index(action)
@@ -543,10 +593,14 @@ func _on_body_attack_exited(body: Node2D):
 
 
 func _try_use_move(_slot:int) -> bool:
+	if _is_paralised:
+		return false
 	if _slot < 0 or _slot >= _moves.size() or _slot >= 2:
 		return false
 	var move := _moves[_slot]
 	if move == null or _move_cooldowns[_slot] > 0.0:
+		return false
+	if move._is_attack == true and not _can_move_attack:
 		return false
 	
 	_move_cooldowns[_slot] = move._cooldown

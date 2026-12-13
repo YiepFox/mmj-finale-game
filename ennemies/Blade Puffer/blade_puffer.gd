@@ -9,13 +9,13 @@ func get_infection_data() -> Dictionary:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	_timer -= delta
-	if _timer <= 0.0:
-		if _parasite_attack:
-			_timer = _move_delay
-			_try_use_move(1)
-	else:
-		_timer -= delta
+	if _parasite:
+		if _timer <= 0.0:
+			if _parasite_attack:
+				_timer = _move_delay
+				_try_use_move(1)
+		else:
+			_timer -= delta
 
 
 func _on_move_0_area_body_entered(body: Node2D) -> void:

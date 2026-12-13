@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://b7x0jp5r8n7vd"]
 
 [ext_resource type="Script" uid="uid://bkwdh64107ur7" path="res://ennemies/current ray/current_ray.gd" id="1_cwa70"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_v44v2"]
+[ext_resource type="Resource" uid="uid://gp103puuaw01" path="res://resources/moves/none.tres" id="3_vm2up"]
 [ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="4_ofp2w"]
+[ext_resource type="Resource" uid="uid://0owla20vr6se" path="res://ennemies/current ray/moves/HydronamicSwimming.tres" id="4_vm2up"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
 size = Vector2(120, 121.5)
@@ -15,28 +18,10 @@ size = Vector2(128, 124)
 [node name="Current Ray" type="CharacterBody2D" unique_id=1228520433]
 collision_layer = 2
 script = ExtResource("1_cwa70")
-_is_a_fish = null
-_swimming_speed = null
-_max_life = null
-_moves = null
-_move_cooldowns = null
-_ground_speed = null
-_ground_jump_force = null
-_ground_acceleration = null
-_ground_push_force = null
-_ground_hop_force = null
-_ground_knockback_duration = null
-_ground_knockback_friction = null
-_water_speed = null
-_swiming_impulse = null
-_water_jump_force = null
-_water_push_force = null
-_water_hop_force = null
-_water_knockback_duration = null
-_water_gravity = null
-_max_water_fall_speed = null
-_water_drag = null
-_is_in_water = null
+_brain_path = "res://ennemies brains/current ray/brain.json"
+_training_data_path = "res://ennemies brains/current ray/training_data.json"
+_moves = Array[ExtResource("2_v44v2")]([ExtResource("3_vm2up"), ExtResource("4_vm2up")])
+_move_cooldowns = Array[float]([])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(1, 0.23379385, 0.654212, 1)

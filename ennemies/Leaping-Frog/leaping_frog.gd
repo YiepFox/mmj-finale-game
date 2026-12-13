@@ -9,9 +9,8 @@ func get_infection_data() -> Dictionary:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	_timer -= delta
-	if _timer <= 0.0:
-		_timer = _move_delay
 	if _parasite:
+		if _timer <= 0.0:
+			_timer = _move_delay
 		if is_on_floor():
 			_act(Actions.JUMP)

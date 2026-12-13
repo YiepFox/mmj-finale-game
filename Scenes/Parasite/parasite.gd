@@ -9,7 +9,7 @@ var _is_a_fish: bool = false
 
 @export_group("Moves")
 ## The moves that the parasite can get trought infection
-var _moves:Array[CreatureMove] = []
+@export var _moves:Array[CreatureMove] = []
 ## The move's cooldown
 var _move_cooldowns:Array[float] = [0.0, 0.0]
 ## The direction that the player is facing in X axis
@@ -17,7 +17,8 @@ var _facing_x:float = 1.0
 
 @export_group("Ground")
 ## The parasite’s movement on the ground
-@export var _ground_speed: float = 300.0
+@export var _default_ground_speed: float = 300.0
+var _ground_speed: float
 ## The force of the jump on land
 @export var _ground_jump_force: float = -300.0
 ## The acceleration and decceleration on the ground
@@ -29,7 +30,8 @@ var _facing_x:float = 1.0
 
 @export_group("Water")
 ## The parasite’s movement in the water
-@export var _water_speed: float = 300.0
+@export var _default_water_speed: float = 300.0
+var _water_speed: float
 ## The parasite’s propulsion within water
 @export var _swiming_impulse: float = -180.0
 ## The gravity underwater
@@ -58,9 +60,13 @@ var _can_attack: bool = true
 var _current_life: float = 0.0
 var _is_infected: bool = false
 var _base_stats: Dictionary = {}
+var _creature_type = "parasite"
+var _can_move_attack = true
 
 
 func _ready() -> void:
+	_water_speed = _default_water_speed
+	_ground_speed = _default_ground_speed
 	_current_life = _max_life
 	_save_base_stats()
 
@@ -134,8 +140,14 @@ func _aquatic_fish_movement(_delta: float) -> void:
 	move_and_slide()
 
 func _infect_enemy(enemy: Enemy) -> void:
-	if enemy == null or not enemy.has_method("get_infection_data") or not enemy._is_infectable:
+	if (
+		enemy == null
+		or not enemy.has_method("get_infection_data")
+		or not enemy._is_infectable
+		or not enemy._is_paralised
+	):
 		return
+		
 	_apply_stats_from_dictionary(enemy.get_infection_data())
 	_infect_animation(_current_enemy.global_position, _current_enemy)
 	_is_infected = true
@@ -155,14 +167,14 @@ func _save_base_stats() -> void:
 	_base_stats = {
 		"is_a_fish": _is_a_fish,
 		"max_life": _max_life,
-		"ground_speed": _ground_speed,
+		"ground_speed": _default_ground_speed,
 		"ground_jump_force": _ground_jump_force,
 		"ground_acceleration": _ground_acceleration,
 		"ground_push_force": _ground_push_force,
 		"ground_hop_force": _ground_hop_force,
 		"ground_knockback_duration": _ground_knockback_duration,
 		"ground_knockback_friction": _ground_knockback_friction,
-		"water_speed": _water_speed,
+		"water_speed": _default_water_speed,
 		"swiming_impulse": _swiming_impulse,
 		"water_gravity": _water_gravity,
 		"max_water_fall_speed": _max_water_fall_speed,
@@ -172,17 +184,19 @@ func _save_base_stats() -> void:
 		"water_hop_force": _water_hop_force,
 		"water_knockback_duration": _water_knockback_duration,
 		"water_drag": _water_drag,
+		"moves": _moves,
+		"creature_type": _creature_type
 	}
 
 func _apply_stats_from_dictionary(data: Dictionary) -> void:
-	
 	
 	var new_max_life: float = data.get("max_life", _max_life)
 	_calculates_infected_current_life(new_max_life)
 	_max_life = new_max_life
 	
 	_is_a_fish = data.get("is_a_fish", _is_a_fish)
-
+	
+	_default_ground_speed = data.get("ground_speed", _ground_speed)
 	_ground_speed = data.get("ground_speed", _ground_speed)
 	_ground_jump_force = data.get("ground_jump_force", _ground_jump_force)
 	_ground_acceleration = data.get("ground_acceleration", _ground_acceleration)
@@ -190,7 +204,8 @@ func _apply_stats_from_dictionary(data: Dictionary) -> void:
 	_ground_hop_force = data.get("ground_hop_force", _ground_hop_force)
 	_ground_knockback_duration = data.get("ground_knockback_duration", _ground_knockback_duration)
 	_ground_knockback_friction = data.get("ground_knockback_friction", _ground_knockback_friction)
-
+	
+	_default_water_speed = data.get("water_speed", _water_speed)
 	_water_speed = data.get("water_speed", _water_speed)
 	_swiming_impulse = data.get("swiming_impulse", _swiming_impulse)
 	_water_gravity = data.get("water_gravity", _water_gravity)
@@ -201,6 +216,9 @@ func _apply_stats_from_dictionary(data: Dictionary) -> void:
 	_water_hop_force = data.get("water_hop_force", _water_hop_force)
 	_water_knockback_duration = data.get("water_knockback_duration", _water_knockback_duration)
 	_water_drag = data.get("water_drag", _water_drag)
+	
+	if data.has("creature_type"):
+		_creature_type = data.get("creature_type", _creature_type)
 	
 	_moves.clear()
 	_move_cooldowns = [0.0, 0.0]
@@ -224,11 +242,12 @@ func _update_attack_area_facing(direction: float) -> void:
 
 
 func _try_use_move(_slot:int) -> bool:
-	if not _is_infected: return false
 	if _slot < 0 or _slot >= _moves.size() or _slot >= 2:
 		return false
 	var move := _moves[_slot]
 	if move == null or _move_cooldowns[_slot] > 0.0:
+		return false
+	if move._is_attack == true and not _can_move_attack:
 		return false
 	
 	_move_cooldowns[_slot] = move._cooldown

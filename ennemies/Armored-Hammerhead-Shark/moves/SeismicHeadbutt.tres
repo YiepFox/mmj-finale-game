@@ -6,4 +6,5 @@
 script = ExtResource("1_ybhuo")
 _move_name = "Seismic Headbutt"
 _cooldown = 5.0
+_is_special = true
 metadata/_custom_type_script = "uid://dpp44e151hjhp"

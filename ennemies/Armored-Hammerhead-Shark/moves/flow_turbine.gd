@@ -4,7 +4,7 @@ class_name FlowTurbine
 @export var _dash_force: float = 400.0
 @export var _damage: float = 16.0
 @export var _damage_interval: float = 0.25
-@export var _max_duration: float = 1.5 # 0 or negative = no time limit
+@export var _max_duration: float = 1.0 # 0 or negative = no time limit
 
 var _is_turbinning: bool = false
 var _turbine_session: int = 0

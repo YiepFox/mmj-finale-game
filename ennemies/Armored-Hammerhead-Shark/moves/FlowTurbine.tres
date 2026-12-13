@@ -7,4 +7,5 @@ script = ExtResource("1_an6mh")
 _move_name = "Flow Turbine"
 _cooldown = 0.0
 _is_special = true
+_is_attack = true
 metadata/_custom_type_script = "uid://bmckojemjaaqj"

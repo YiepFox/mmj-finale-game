@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_ngxf3"]
 [ext_resource type="Script" uid="uid://ceq6ajgsexpxw" path="res://Scenes/Parasite/parasite.gd" id="1_xee50"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_4cjjj"]
+[ext_resource type="Resource" uid="uid://dd1n66v6bj286" path="res://Scenes/Parasite/moves/parasite_attack.tres" id="3_5dhrd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57suy"]
 radius = 36.0
@@ -15,6 +17,7 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_xee50")
 _max_life = 1000.0
+_moves = Array[ExtResource("2_4cjjj")]([ExtResource("3_5dhrd")])
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1618769725]
 texture = ExtResource("1_ngxf3")

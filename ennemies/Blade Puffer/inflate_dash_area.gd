@@ -8,6 +8,7 @@ var _user: Node2D
 func _ready() -> void:
 	await get_tree().physics_frame
 	for i in range(_repeat_damage):
+		
 		for body in get_overlapping_bodies():
 			await get_tree().physics_frame
 			if body.has_method("_take_damage"):

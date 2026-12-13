@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_3nrb5")
+_cooldown = 0.0
 metadata/_custom_type_script = "uid://bfpcgmmhh5xcr"

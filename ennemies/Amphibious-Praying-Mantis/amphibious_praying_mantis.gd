@@ -9,14 +9,14 @@ func get_infection_data() -> Dictionary:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
-	_timer -= delta
-	if _timer <= 0.0:
-		_timer = _move_delay
-		if _parasite_attack:
-			var random = randi_range(0, 2)
-			if random == 1:
-				if _try_use_move(1):
-					print("BIIIM")
-			else:
-				if _try_use_move(0):
-					print("BOOOOOOOM")
+	if _parasite:
+		if _timer <= 0.0:
+			_timer = _move_delay
+			if _parasite_attack:
+				var random = randi_range(0, 2)
+				if random == 1:
+					_try_use_move(1)
+				else:
+					_try_use_move(0)
+		else:
+			_timer -= delta
