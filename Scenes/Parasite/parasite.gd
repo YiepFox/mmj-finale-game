@@ -85,6 +85,13 @@ func _physics_process(delta: float) -> void:
 		_try_use_move(0)
 	if Input.is_action_just_pressed("move_2"):
 		_try_use_move(1)
+	
+	if Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right"):
+		$Collision.disabled = true
+		$WalkCollision.disabled = false
+	else:
+		$Collision.disabled = false
+		$WalkCollision.disabled = true
 
 	if not _can_attack:
 		_attack_cooldown -= delta
@@ -97,6 +104,7 @@ func _physics_process(delta: float) -> void:
 			_move_cooldowns[i] = maxf(0.0, _move_cooldowns[i] - delta)
 
 	move_and_slide()
+	_animate()
 
 ## Function of the parasite's movement outside of water
 func _terrestrial_movement(_delta: float) -> void:
@@ -129,6 +137,20 @@ func _aquatic_fish_movement(_delta: float) -> void:
 	_update_attack_area_facing(direction.x)
 	move_and_slide()
 
+func _animate() -> void:
+	if velocity.x < 0:
+		$Sprite.flip_h = true
+		$"attack area".position.x = -17
+	elif velocity.x > 0:
+		$Sprite.flip_h = false
+		$"attack area".position.x = 17
+	
+	if abs(velocity.x) > 0.1 and (Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right")):
+		$Animation.play("walking")
+		
+		return
+		
+	$Animation.play("idle")
 
 func _infect_enemy(enemy: Enemy) -> void:
 	if enemy == null or not enemy.has_method("get_infection_data") or not enemy._is_infectable:

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_lqe18")
+_jump_boost = 8.0
 _cooldown = 1.0
 _is_special = true
 metadata/_custom_type_script = "uid://cxrbhli0nitok"
