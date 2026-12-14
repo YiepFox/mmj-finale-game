@@ -24,8 +24,10 @@ script = ExtResource("1_cup06")
 _brain_path = "res://ennemies brains/pulshing jellyfish/brain.json"
 _training_data_path = "res://ennemies brains/pulshing jellyfish/training_data.json"
 _is_a_fish = true
+_max_life = 10.0
 _moves = Array[ExtResource("2_bcvt7")]([ExtResource("3_bcvt7"), ExtResource("3_avf7i")])
 _move_delay = 1.3
+_default_water_speed = 200.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(0.7483584, 0.6093894, 0, 1)

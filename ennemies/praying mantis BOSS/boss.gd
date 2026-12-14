@@ -39,3 +39,8 @@ func _physics_process(delta: float) -> void:
 				_parasite._knockback_timer = _ground_knockback_duration
 				_is_paralised = false
 				modulate.a = 1.0
+
+
+func _on_music_start_body_entered(body: Node2D) -> void:
+	if body is Parasite:
+		$AudioStreamPlayer.play()

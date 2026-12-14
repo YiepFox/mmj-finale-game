@@ -24,7 +24,7 @@ script = ExtResource("1_qag2m")
 _brain_path = "res://ennemies brains/blade puffer/brain.json"
 _training_data_path = "res://ennemies brains/blade puffer/training_data.json"
 _is_a_fish = true
-_max_life = 10.0
+_max_life = 15.0
 _moves = Array[ExtResource("2_cg3j7")]([ExtResource("3_t3y76"), ExtResource("4_cg3j7")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]

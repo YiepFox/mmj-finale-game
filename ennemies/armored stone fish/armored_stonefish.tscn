@@ -20,8 +20,9 @@ script = ExtResource("1_xe1pf")
 _brain_path = "res://ennemies brains/armored stone fish/brain.json"
 _training_data_path = "res://ennemies brains/armored stone fish/training_data.json"
 _is_a_fish = true
-_max_life = 30.0
+_max_life = 35.0
 _moves = Array[ExtResource("2_xl3qr")]([ExtResource("3_ufok4")])
+_default_water_speed = 250.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(0.9882353, 0, 0, 1)

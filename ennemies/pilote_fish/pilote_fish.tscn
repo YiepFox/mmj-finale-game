@@ -18,6 +18,7 @@ script = ExtResource("1_06c0k")
 _brain_path = "res://ennemies brains/pilote fish/brain.json"
 _training_data_path = "res://ennemies brains/pilote fish/training_data.json"
 _is_a_fish = true
+_max_life = 20.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(1.92523e-07, 0.7579374, 0.022108572, 1)

@@ -22,6 +22,7 @@ _brain_path = "res://ennemies brains/current ray/brain.json"
 _training_data_path = "res://ennemies brains/current ray/training_data.json"
 _moves = Array[ExtResource("2_v44v2")]([ExtResource("3_vm2up"), ExtResource("4_vm2up")])
 _move_cooldowns = Array[float]([])
+_default_water_speed = 400.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
 modulate = Color(1, 0.23379385, 0.654212, 1)
