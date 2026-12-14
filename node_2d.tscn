@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://caj3v3gxl14op" path="res://Scenes/enemy/rock/rock.tscn" id="4_0hol4"]
 [ext_resource type="PackedScene" uid="uid://bfrx0wfhrtevg" path="res://Scenes/enemy/Blade Puffer/blade_puffer.tscn" id="5_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://cq7rxkglfcat" path="res://Scenes/enemy/pilote_fish/pilote_fish.tscn" id="6_kdubu"]
+[ext_resource type="PackedScene" uid="uid://dghbvnputyiy5" path="res://Scenes/enemy/seaweed/seaweed.tscn" id="7_d21ai"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kdubu"]
 texture = ExtResource("1_epypp")
@@ -43,3 +44,6 @@ position = Vector2(705, -143)
 [node name="Pilote fish" parent="." unique_id=1158396080 instance=ExtResource("6_kdubu")]
 position = Vector2(423, -116)
 _max_life = 20.0
+
+[node name="saeweed" parent="." unique_id=581475371 instance=ExtResource("7_d21ai")]
+position = Vector2(193, -104)
