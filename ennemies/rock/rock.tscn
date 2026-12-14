@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://caj3v3gxl14op"]
+
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_5el0m"]
+[ext_resource type="Script" uid="uid://dv1b7l7nswd56" path="res://ennemies/rock/rock.gd" id="1_ilx03"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xe1pf"]
+size = Vector2(90, 88)
+
+[node name="rock" type="CharacterBody2D" unique_id=1505591015]
+collision_layer = 6
+script = ExtResource("1_ilx03")
+_is_infectable = false
+_max_life = 10.0
+_ground_speed = 0.0
+_ground_jump_force = 0.0
+_ground_acceleration = 0.0
+_ground_push_force = 0.0
+_ground_hop_force = 0.0
+_ground_knockback_duration = 0.0
+_ground_knockback_friction = 0.0
+_water_speed = 0.0
+_swiming_impulse = 0.0
+_water_jump_force = 0.0
+_aquatic_acceleration = 0.0
+_water_push_force = 0.0
+_water_hop_force = 0.0
+_water_knockback_duration = 0.0
+_water_gravity = 0.0
+_max_water_fall_speed = 0.0
+_water_drag = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1638867424]
+modulate = Color(0.30692267, 0.3069227, 0.3069227, 1)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_5el0m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=141391970]
+shape = SubResource("RectangleShape2D_xe1pf")

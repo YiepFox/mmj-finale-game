@@ -1,14 +1,16 @@
 extends CharacterBody2D
+class_name Parasite
 
 @export_category("Settings")
 @export var _max_life: float = 5.0
+@export var _respawn_lifes:int = 3
 
 @export_group("fish")
 var _is_a_fish: bool = false
 
 @export_group("Moves")
 ## The moves that the parasite can get trought infection
-var _moves:Array[CreatureMove] = []
+@export var _moves:Array[CreatureMove] = []
 ## The move's cooldown
 var _move_cooldowns:Array[float] = [0.0, 0.0]
 ## The direction that the player is facing in X axis
@@ -16,7 +18,8 @@ var _facing_x:float = 1.0
 
 @export_group("Ground")
 ## The parasite’s movement on the ground
-@export var _ground_speed: float = 300.0
+@export var _default_ground_speed: float = 300.0
+var _ground_speed: float
 ## The force of the jump on land
 @export var _ground_jump_force: float = -300.0
 ## The acceleration and decceleration on the ground
@@ -28,7 +31,8 @@ var _facing_x:float = 1.0
 
 @export_group("Water")
 ## The parasite’s movement in the water
-@export var _water_speed: float = 200.0
+@export var _default_water_speed: float = 300.0
+var _water_speed: float
 ## The parasite’s propulsion within water
 @export var _swiming_impulse: float = -180.0
 ## The gravity underwater
@@ -43,7 +47,7 @@ var _facing_x:float = 1.0
 @export var _water_hop_force: float = -55.0
 @export var _water_knockback_duration: float = 0.28
 ## The higher the value, the heavier the water resistance feels.
-@export var _water_drag: float = 9.0
+@export var _water_drag: float = 3.0
 
 
 ## Check if the player is on dry land
@@ -54,17 +58,24 @@ var _current_enemy: Enemy = null
 var _attack_cooldown: float = 0.0
 ## True if he can attack
 var _can_attack: bool = true
-var _current_health: float = 0.0
+var _current_life: float = 0.0
 var _is_infected: bool = false
 var _base_stats: Dictionary = {}
+var _creature_type = "parasite"
+var _can_move_attack = true
+var _knockback_timer: float = 0.0
+var _is_dead = false
 
 
 func _ready() -> void:
-	_current_health = _max_life
+	_water_speed = _default_water_speed
+	_ground_speed = _default_ground_speed
+	_current_life = _max_life
 	_save_base_stats()
 
 
 func _physics_process(delta: float) -> void:
+	print(_current_life)
 	if Input.is_action_just_pressed("infect"):
 		if _current_enemy and not _is_infected:
 			_infect_enemy(_current_enemy)
@@ -125,7 +136,10 @@ func _aquatic_movement(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump"):
 		velocity.y = _water_jump_force if is_on_floor() else _swiming_impulse
-
+	
+	var drag_factor: float = clamp(_water_drag * _delta, 0.0, 1.0)
+	velocity.x = lerp(velocity.x, 0.0, drag_factor)
+	
 	var direction := Input.get_axis("move_left", "move_right")
 	velocity.x = lerp(velocity.x, direction * _water_speed, _aquatic_acceleration * _delta * 60.0)
 	_update_attack_area_facing(direction)
@@ -153,8 +167,14 @@ func _animate() -> void:
 	$Animation.play("idle")
 
 func _infect_enemy(enemy: Enemy) -> void:
-	if enemy == null or not enemy.has_method("get_infection_data") or not enemy._is_infectable:
+	if (
+		enemy == null
+		or not enemy.has_method("get_infection_data")
+		or not enemy._is_infectable
+		or not enemy._is_paralised
+	):
 		return
+		
 	_apply_stats_from_dictionary(enemy.get_infection_data())
 	_infect_animation(_current_enemy.global_position, _current_enemy)
 	_is_infected = true
@@ -174,14 +194,14 @@ func _save_base_stats() -> void:
 	_base_stats = {
 		"is_a_fish": _is_a_fish,
 		"max_life": _max_life,
-		"ground_speed": _ground_speed,
+		"ground_speed": _default_ground_speed,
 		"ground_jump_force": _ground_jump_force,
 		"ground_acceleration": _ground_acceleration,
 		"ground_push_force": _ground_push_force,
 		"ground_hop_force": _ground_hop_force,
 		"ground_knockback_duration": _ground_knockback_duration,
 		"ground_knockback_friction": _ground_knockback_friction,
-		"water_speed": _water_speed,
+		"water_speed": _default_water_speed,
 		"swiming_impulse": _swiming_impulse,
 		"water_gravity": _water_gravity,
 		"max_water_fall_speed": _max_water_fall_speed,
@@ -191,17 +211,19 @@ func _save_base_stats() -> void:
 		"water_hop_force": _water_hop_force,
 		"water_knockback_duration": _water_knockback_duration,
 		"water_drag": _water_drag,
+		"moves": _moves,
+		"creature_type": _creature_type
 	}
 
 func _apply_stats_from_dictionary(data: Dictionary) -> void:
-	
 	
 	var new_max_life: float = data.get("max_life", _max_life)
 	_calculates_infected_current_life(new_max_life)
 	_max_life = new_max_life
 	
 	_is_a_fish = data.get("is_a_fish", _is_a_fish)
-
+	
+	_default_ground_speed = data.get("ground_speed", _ground_speed)
 	_ground_speed = data.get("ground_speed", _ground_speed)
 	_ground_jump_force = data.get("ground_jump_force", _ground_jump_force)
 	_ground_acceleration = data.get("ground_acceleration", _ground_acceleration)
@@ -209,7 +231,8 @@ func _apply_stats_from_dictionary(data: Dictionary) -> void:
 	_ground_hop_force = data.get("ground_hop_force", _ground_hop_force)
 	_ground_knockback_duration = data.get("ground_knockback_duration", _ground_knockback_duration)
 	_ground_knockback_friction = data.get("ground_knockback_friction", _ground_knockback_friction)
-
+	
+	_default_water_speed = data.get("water_speed", _water_speed)
 	_water_speed = data.get("water_speed", _water_speed)
 	_swiming_impulse = data.get("swiming_impulse", _swiming_impulse)
 	_water_gravity = data.get("water_gravity", _water_gravity)
@@ -221,6 +244,9 @@ func _apply_stats_from_dictionary(data: Dictionary) -> void:
 	_water_knockback_duration = data.get("water_knockback_duration", _water_knockback_duration)
 	_water_drag = data.get("water_drag", _water_drag)
 	
+	if data.has("creature_type"):
+		_creature_type = data.get("creature_type", _creature_type)
+	
 	_moves.clear()
 	_move_cooldowns = [0.0, 0.0]
 	if data.has("moves"):
@@ -229,8 +255,8 @@ func _apply_stats_from_dictionary(data: Dictionary) -> void:
 			if raw_moves[i] is CreatureMove:
 				_moves.append(raw_moves[i])
 
-	if data.has("is_in_water"):
-		_is_in_ground = not data["is_in_water"]
+	if data.has("is_in_ground"):
+		_is_in_ground = data["is_in_ground"]
 
 
 func _update_attack_area_facing(direction: float) -> void:
@@ -243,11 +269,12 @@ func _update_attack_area_facing(direction: float) -> void:
 
 
 func _try_use_move(_slot:int) -> bool:
-	if not _is_infected: return false
 	if _slot < 0 or _slot >= _moves.size() or _slot >= 2:
 		return false
 	var move := _moves[_slot]
 	if move == null or _move_cooldowns[_slot] > 0.0:
+		return false
+	if move._is_attack == true and not _can_move_attack:
 		return false
 	
 	_move_cooldowns[_slot] = move._cooldown
@@ -271,10 +298,10 @@ func _on_attack_area_body_exited(body: Node2D) -> void:
 
 func _calculates_infected_current_life(infected_max: float) -> void:
 	if _max_life <= 0.0:
-		_current_health = infected_max
+		_current_life = infected_max
 		return
-	var health_ratio: float = clamp(_current_health / _max_life, 0.0, 1.0)
-	_current_health = health_ratio * infected_max
+	var health_ratio: float = clamp(_current_life / _max_life, 0.0, 1.0)
+	_current_life = health_ratio * infected_max
 
 
 func _infect_animation(_enemy_position, _enemy) -> void:
@@ -308,6 +335,7 @@ func _change_sprite(_enemy) -> void:
 	$Sprite.hide()
 	$Collision.disabled = true
 
+
 func _eject_enemy_sprite() -> void:
 	$Sprite.show()
 	$Collision.disabled = false
@@ -319,3 +347,41 @@ func _eject_enemy_sprite() -> void:
 
 	if has_node("CollisionShape2D"):
 		$CollisionShape2D.queue_free()
+
+
+func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
+	_play_hit_flash()
+	_current_life -= _damage_received
+	if _current_life <= 0:
+		_die()
+		return
+	
+	var dir_x: float = sign(global_position.x - _from_position.x)
+	
+	if not _is_in_ground:
+		velocity.x = dir_x * _water_push_force
+		velocity.y = _water_hop_force
+		_knockback_timer = _water_knockback_duration
+	else:
+		velocity.x = dir_x * _ground_push_force
+		velocity.y = _ground_hop_force
+		_knockback_timer = _ground_knockback_duration
+
+
+func _die():
+	if _is_dead:
+		return
+	_is_dead = true
+	_respawn_lifes -= 1
+	if _respawn_lifes <= 0:
+		if get_tree():
+			get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
+	else:
+		if get_tree():
+			get_tree().call_deferred("reload_current_scene")
+
+
+func _play_hit_flash() -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "modulate", Color8(255, 80, 64), 0.1).set_trans(Tween.TRANS_EXPO)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.25).set_trans(Tween.TRANS_QUAD)

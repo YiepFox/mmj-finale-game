@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dlitqirw5qrdy"]
+
+[ext_resource type="Script" uid="uid://cmnxtcebxu647" path="res://ennemies/algae eel/algae_eel.gd" id="1_5avbf"]
+[ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_x8ywl"]
+[ext_resource type="Resource" uid="uid://c3iqxy4jx6b4t" path="res://ennemies/algae eel/moves/blade_bite.tres" id="3_yhyog"]
+[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="4_cfac7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
+size = Vector2(120, 121.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(714, 326)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
+size = Vector2(110, 126)
+
+[node name="algae Eel" type="CharacterBody2D" unique_id=1228520433]
+collision_layer = 2
+script = ExtResource("1_5avbf")
+_brain_path = "res://ennemies brains/algae eel/brain.json"
+_training_data_path = "res://ennemies brains/algae eel/training_data.json"
+_max_life = 20.0
+_moves = Array[ExtResource("2_x8ywl")]([ExtResource("3_yhyog")])
+_ground_jump_force = -250.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=107083515]
+modulate = Color(1, 0.3710753, 0.52749604, 1)
+texture = ExtResource("4_cfac7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1572308117]
+shape = SubResource("RectangleShape2D_57suy")
+
+[node name="ParasiteDetection" type="Area2D" parent="." unique_id=708498553]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParasiteDetection" unique_id=2144291626]
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="EnnemyAttackArea" type="Area2D" parent="." unique_id=801417521]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyAttackArea" unique_id=1671567462]
+position = Vector2(62, 0)
+shape = SubResource("RectangleShape2D_k0akp")

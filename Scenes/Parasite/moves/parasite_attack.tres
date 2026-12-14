@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ParasiteAttack" format=3 uid="uid://dd1n66v6bj286"]
+
+[ext_resource type="Script" uid="uid://b5nmwvuj0vwac" path="res://Scenes/Parasite/moves/attack.gd" id="1_tuo6s"]
+
+[resource]
+script = ExtResource("1_tuo6s")
+_damage = 1.0
+_cooldown = 0.3
+metadata/_custom_type_script = "uid://b5nmwvuj0vwac"

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cuclir0jpdry6"]
+
+[ext_resource type="Script" uid="uid://tpqhsrpv8aw2" path="res://ennemies/Blade Puffer/inflate_dash_area.gd" id="1_ujks8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x15ge"]
+radius = 169.18924
+
+[node name="InflateDashArea" type="Area2D" unique_id=243932994]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ujks8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=474246132]
+shape = SubResource("CircleShape2D_x15ge")

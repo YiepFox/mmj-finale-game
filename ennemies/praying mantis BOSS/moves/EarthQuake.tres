@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EarthQuake" format=3 uid="uid://ddtnx48ihh2xi"]
+
+[ext_resource type="Script" uid="uid://1jah58b8shea" path="res://ennemies/praying mantis BOSS/moves/earthquake.gd" id="1_7wam4"]
+
+[resource]
+script = ExtResource("1_7wam4")
+_cooldown = 3.0
+metadata/_custom_type_script = "uid://1jah58b8shea"

@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="InflatedDash" format=3 uid="uid://diwyhdobwj27x"]
-
-[ext_resource type="Script" uid="uid://ba4ds05238556" path="res://resources/moves/scripting/inflated_dash.gd" id="1_87huj"]
-
-[resource]
-script = ExtResource("1_87huj")
-_cooldown = 2.0
-metadata/_custom_type_script = "uid://ba4ds05238556"

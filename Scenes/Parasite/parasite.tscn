@@ -182,7 +182,7 @@ height = 36.0
 size = Vector2(34, 32)
 
 [node name="Parasite" type="CharacterBody2D" unique_id=1549252458]
-collision_layer = 0
+collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_xee50")
 _water_speed = 100.0

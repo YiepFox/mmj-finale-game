@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Scythe" format=3 uid="uid://dg4aic2jjv7jf"]
+
+[ext_resource type="Script" uid="uid://icdb67g6immx" path="res://ennemies/praying mantis BOSS/moves/Scythe.gd" id="1_jqrvh"]
+
+[resource]
+script = ExtResource("1_jqrvh")
+_cooldown = 2.0
+metadata/_custom_type_script = "uid://icdb67g6immx"
