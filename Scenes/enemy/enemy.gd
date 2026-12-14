@@ -266,8 +266,6 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 		_is_paralised = true
 	
 	var dir_x: float = sign(global_position.x - _from_position.x)
-	if dir_x == 0.0:
-		dir_x = 1.0
 	
 	if not _is_in_ground:
 		velocity.x = dir_x * _water_push_force
@@ -606,7 +604,8 @@ func _try_use_move(_slot:int) -> bool:
 	_move_cooldowns[_slot] = move._cooldown
 	var ctx := {
 		"facing_x": _facing_x,
-		"target": _parasite_attack
+		"target": _parasite_attack,
+		"detection_target": _parasite
 	}
 	move._execute(self, ctx)
 	return true

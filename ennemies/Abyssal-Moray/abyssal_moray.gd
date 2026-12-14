@@ -14,7 +14,7 @@ func _physics_process(delta: float) -> void:
 			_timer = _move_delay
 			if _parasite_attack:
 				_try_use_move(0)
-			if (_parasite.global_position.x - global_position.x) > 400:
+			elif abs(_parasite.global_position.x - global_position.x) > 400:
 				_try_use_move(1)
 		else:
 			_timer -= delta

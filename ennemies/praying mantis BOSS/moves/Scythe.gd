@@ -1,7 +1,7 @@
 extends CreatureMove
-class_name  Scythe
+class_name Scythe
 
-@export var _damage:float = 9.0
+@export var _damage:float = 2.0
 @export var _dash_force:float = 300
 @export var _max_attack_time: int = 3
 @export var _min_attack_time: int = 2
@@ -19,4 +19,5 @@ func _execute(_user:Node2D, _context: Dictionary = {}) -> void:
 	for i in range(randi_range(_min_attack_time, _max_attack_time)):
 		if target and target.has_method("_take_damage"):
 			target._take_damage(_damage, _user.global_position)
-		await _user.get_tree().create_timer(_attack_time_interval).timeout
+		if is_instance_valid(_user):
+			await _user.get_tree().create_timer(_attack_time_interval).timeout

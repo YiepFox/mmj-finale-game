@@ -334,8 +334,6 @@ func _take_damage(_damage_received: float, _from_position: Vector2) -> void:
 		return
 	
 	var dir_x: float = sign(global_position.x - _from_position.x)
-	if dir_x == 0.0:
-		dir_x = 1.0
 	
 	if not _is_in_ground:
 		velocity.x = dir_x * _water_push_force

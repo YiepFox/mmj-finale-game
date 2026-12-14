@@ -32,6 +32,6 @@ func _execute(_user:Node2D, _context: Dictionary = {}) -> void:
 	
 	if not is_instance_valid(_user):
 		return
-	
+		
 	var tween2 = _user.get_tree().create_tween()
 	tween2.tween_property(_user, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_EXPO)

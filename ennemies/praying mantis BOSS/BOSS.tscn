@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cxhxyigkk5ad" path="res://ennemies/praying mantis BOSS/boss.gd" id="1_s7x2s"]
 [ext_resource type="Script" uid="uid://cuv0h5ocrdu1n" path="res://resources/creature_move.gd" id="2_t51vq"]
 [ext_resource type="Resource" uid="uid://dg4aic2jjv7jf" path="res://ennemies/praying mantis BOSS/moves/Scythe.tres" id="3_tw0ww"]
+[ext_resource type="Resource" uid="uid://ddtnx48ihh2xi" path="res://ennemies/praying mantis BOSS/moves/EarthQuake.tres" id="4_tw0ww"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57suy"]
 size = Vector2(320, 356)
@@ -21,7 +22,8 @@ _brain_path = "res://ennemies brains/amphibious mantis/brain.json"
 _training_data_path = "res://ennemies brains/amphibious mantis/training_data.json"
 _is_infectable = false
 _max_life = 70.0
-_moves = Array[ExtResource("2_t51vq")]([ExtResource("3_tw0ww")])
+_moves = Array[ExtResource("2_t51vq")]([ExtResource("3_tw0ww"), ExtResource("4_tw0ww")])
+_move_delay = 1.0
 _default_ground_speed = 150.0
 _default_water_speed = 70.0
 

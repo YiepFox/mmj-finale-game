@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="1_epypp"]
 [ext_resource type="PackedScene" uid="uid://c24y00756by6d" path="res://ennemies/praying mantis BOSS/BOSS.tscn" id="3_epypp"]
 [ext_resource type="PackedScene" uid="uid://c5c4it4vkhdpn" path="res://Scenes/Parasite/parasite.tscn" id="3_q6r6c"]
-[ext_resource type="PackedScene" uid="uid://bfrx0wfhrtevg" path="res://ennemies/Blade Puffer/blade_puffer.tscn" id="4_0hol4"]
+[ext_resource type="PackedScene" uid="uid://c2bcbaonj6usx" path="res://ennemies/Abyssal-Moray/abyssal_moray.tscn" id="4_0hol4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kdubu"]
 texture = ExtResource("1_epypp")
@@ -25,8 +25,10 @@ tile_set = SubResource("TileSet_57suy")
 
 [node name="Parasite" parent="." unique_id=1549252458 instance=ExtResource("3_q6r6c")]
 position = Vector2(204, -109)
+_max_life = 1000.0
 
 [node name="PrayingMantis BOSS" parent="." unique_id=228988057 instance=ExtResource("3_epypp")]
 position = Vector2(1044, -200)
 
-[node name="Blade Puffer" parent="." unique_id=1228520433 instance=ExtResource("4_0hol4")]
+[node name="AbyssalMoray" parent="." unique_id=759373813 instance=ExtResource("4_0hol4")]
+position = Vector2(-480, -182)

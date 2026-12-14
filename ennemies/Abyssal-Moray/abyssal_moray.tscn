@@ -13,7 +13,7 @@ size = Vector2(127, 126)
 size = Vector2(1166, 662)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
-size = Vector2(104, 126)
+size = Vector2(216, 210)
 
 [node name="AbyssalMoray" type="CharacterBody2D" unique_id=759373813]
 collision_layer = 2
@@ -23,14 +23,12 @@ _training_data_path = "res://ennemies brains/abyssal moray/training_data.json"
 _is_a_fish = true
 _max_life = 13.0
 _moves = Array[ExtResource("2_dsr7u")]([ExtResource("3_vb7u1"), ExtResource("4_vb7u1")])
-_ground_speed = 30.0
 _ground_jump_force = -5.0
 _ground_acceleration = 0.0
 _ground_push_force = 50.0
 _ground_hop_force = -5.0
 _ground_knockback_duration = 0.1
 _ground_knockback_friction = 200.0
-_water_speed = 350.0
 _swiming_impulse = -200.0
 _water_jump_force = -100.0
 _water_push_force = 200.0
@@ -56,5 +54,5 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnnemyAttackArea" unique_id=2038517182]
-position = Vector2(71, 0)
+position = Vector2(79, 0)
 shape = SubResource("RectangleShape2D_k0akp")

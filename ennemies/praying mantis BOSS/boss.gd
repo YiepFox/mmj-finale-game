@@ -18,19 +18,24 @@ func _physics_process(delta: float) -> void:
 		if _timer <= 0.0:
 			_timer = _move_delay
 			if _parasite_attack:
-				_try_use_move(0)
+				var random = randi_range(0, 2)
+				if random > 0: _try_use_move(0)
+				else: _try_use_move(1)
+				print(random)
+				
+			else:
+				_try_use_move(1)
 		else:
 			_timer -= delta
 		
 		if _is_paralised:
 			
-			await get_tree().create_timer(_push_delay)
-			var dir_x: float = sign(_parasite.position.x - global_position.x)
-			if dir_x == 0.0:
-				dir_x = 1.0
-			
-			_parasite.velocity.x = dir_x * _paralized_push
-			_parasite.velocity.y = _paralized_bounce
-			_parasite._knockback_timer = _ground_knockback_duration
-			_is_paralised = false
-			modulate.a = 1.0
+			await get_tree().create_timer(_push_delay).timeout
+			if is_instance_valid(_parasite):
+				var dir_x: float = sign(_parasite.position.x - global_position.x)
+				
+				_parasite.velocity.x = dir_x * _paralized_push
+				_parasite.velocity.y = _paralized_bounce
+				_parasite._knockback_timer = _ground_knockback_duration
+				_is_paralised = false
+				modulate.a = 1.0
