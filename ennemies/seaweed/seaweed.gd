@@ -1,5 +1,5 @@
+extends CharacterBody2D
 class_name Seaweed
-extends Enemy
 
 var _is_cuted = false
 

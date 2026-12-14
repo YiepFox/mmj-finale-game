@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dvx5a3elqggoj"]
+
+[ext_resource type="Script" uid="uid://fqhpcw8lyqba" path="res://transition.gd" id="1_2gi1b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(2148, 366)
+
+[node name="transition" type="Area2D" unique_id=2023063190]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_2gi1b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1052780887]
+shape = SubResource("RectangleShape2D_x15ge")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

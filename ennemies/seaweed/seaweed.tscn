@@ -1,37 +1,112 @@
 [gd_scene format=3 uid="uid://dghbvnputyiy5"]
 
 [ext_resource type="Script" uid="uid://bwf8fx111sveg" path="res://ennemies/seaweed/seaweed.gd" id="1_0nvi0"]
-[ext_resource type="Texture2D" uid="uid://dg4b0e2r6u2b1" path="res://icon.svg" id="2_lyseh"]
+[ext_resource type="Texture2D" uid="uid://pssytames4jl" path="res://sprites/kelp_animation-Sheet/kelp_animation-Sheet.png" id="3_wd6jn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1ddl"]
-size = Vector2(20, 127)
+size = Vector2(32, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd1ic"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hduaa"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdgqg"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm41c"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndy0k"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_euw16"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(160, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ve84u"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(192, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw4f4"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(224, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvuaa"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(256, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tacur"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(288, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e676f"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(320, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ua6ev"]
+atlas = ExtResource("3_wd6jn")
+region = Rect2(352, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x15ge"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd1ic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hduaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdgqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pm41c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndy0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_euw16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ve84u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw4f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvuaa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tacur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e676f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ua6ev")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [node name="saeweed" type="CharacterBody2D" unique_id=581475371]
 collision_layer = 2
 script = ExtResource("1_0nvi0")
-_is_infectable = false
-_max_life = 1.0
-_ground_speed = 0.0
-_ground_jump_force = 0.0
-_ground_acceleration = 0.0
-_ground_push_force = 0.0
-_ground_hop_force = 0.0
-_ground_knockback_duration = 0.0
-_ground_knockback_friction = 0.0
-_water_speed = 0.0
-_swiming_impulse = 0.0
-_water_jump_force = 0.0
-_water_push_force = 0.0
-_water_hop_force = 0.0
-_water_knockback_duration = 0.0
-_water_gravity = 0.0
-_max_water_fall_speed = 0.0
-_water_drag = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=718624576]
-position = Vector2(0, -0.5)
+position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_e1ddl")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1327557946]
-scale = Vector2(0.234375, 1)
-texture = ExtResource("2_lyseh")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1037117132]
+sprite_frames = SubResource("SpriteFrames_x15ge")
+autoplay = "default"
+frame_progress = 0.057525836
